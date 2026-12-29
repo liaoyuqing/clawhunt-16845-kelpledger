@@ -1,0 +1,30 @@
+{
+  "schema": "kelpledger-model-trial-v1",
+  "runs": [
+    {
+      "trial": "run1",
+      "instruction_build": "pre-clarification",
+      "cases_passed": 3,
+      "cases_total": 10,
+      "tests_passed": 36,
+      "tests_total": 50,
+      "exit_code": 1,
+      "record": "proof/A5/model-trial-run1.json",
+      "judge_log": "proof/A5/model-trial-run1-judge.log"
+    },
+    {
+      "trial": "run2",
+      "instruction_build": "final",
+      "cases_passed": 7,
+      "cases_total": 10,
+      "tests_passed": 47,
+      "tests_total": 50,
+      "exit_code": 1,
+      "record": "proof/A5/model-trial-run2.json",
+      "judge_log": "proof/A5/model-trial-run2-judge.log"
+    }
+  ],
+  "isolation_note": "Both blind trials used a fresh subagent with only instruction.md, the kelpl skeleton and synthetic data in its sandbox, outside the public repository. Isolation was instruction-enforced on the same host, not kernel-enforced; official tests and reference solution were absent from the sandbox.",
+  "token_note": "Token accounting was not exposed by the local harness; both records keep token_count null rather than estimate.",
+  "improvement_note": "Run1 exposed underspecified output shapes. Those were clarified in the final instruction without changing the reference behaviour; run2 scored higher. Residual ambiguities are listed honestly in each run record."
+}

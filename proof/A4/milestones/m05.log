@@ -1,0 +1,9 @@
+node=m05 title=收入确认与 UTC 期间边界
+command=C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe E:\AI接单\Clawhunt-3\delivery\work\16845\kelpledger\harbor\kelpl\tests\judge_runner.py --solution E:\AI接单\Clawhunt-3\delivery\work\16845\kelpledger\harbor\kelpl\solution --case case_04_recognition
+started_utc=2026-12-29T12:05:14Z elapsed_ms=541.9
+exit_code=0 passed=true
+--- stdout ---
+CASE case_04_recognition PASS tests=5 failures=0 errors=0
+SUMMARY cases=1 passed=1/1 tests=5/5
+--- stderr ---
+

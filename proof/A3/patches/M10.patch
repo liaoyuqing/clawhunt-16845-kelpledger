@@ -1,0 +1,11 @@
+--- a/kelpl/billing.py
++++ b/kelpl/billing.py
+@@ -78,7 +78,7 @@
+         lines = []
+         total = 0
+         for period, days in split_months(start, end):
+-            amount = daily_rate * days
++            amount = daily_rate * (days - 1)
+             lines.append({"period": period, "days": days, "amount": amount})
+             total += amount
+         invoice = {

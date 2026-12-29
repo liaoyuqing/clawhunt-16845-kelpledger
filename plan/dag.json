@@ -1,0 +1,177 @@
+{
+  "schema": "kelpledger-dag-v1",
+  "seed": 16845,
+  "title": "KelpLedger 财务中台大规模迁移与升级里程碑依赖图",
+  "nodes": [
+    {
+      "id": "m01",
+      "title": "旧站冻结与合成基线",
+      "ability": "冻结旧站导出与合成合同/账单/汇率基线，确认 seed 可确定性重放",
+      "depends_on": [],
+      "checkpoint": {
+        "kind": "bootstrap",
+        "cases": [],
+        "command": "python harbor/kelpl/environment/bootstrap.py --check",
+        "pass_criteria": "exit=0 且 seed_replay_equal=true、synthetic=true",
+        "evidence": "proof/A4/milestones/m01.log"
+      }
+    },
+    {
+      "id": "m02",
+      "title": "法人、角色与职责分离",
+      "ability": "法人隔离、跨主体 404、制单/复核/过账职责分离、借贷平衡",
+      "depends_on": [
+        "m01"
+      ],
+      "checkpoint": {
+        "kind": "judge",
+        "cases": [
+          "case_01_auth"
+        ],
+        "command": "python harbor/kelpl/tests/judge_runner.py --solution harbor/kelpl/solution --case case_01_auth",
+        "pass_criteria": "case_01_auth PASS 且 exit=0",
+        "evidence": "proof/A4/milestones/m02.log"
+      }
+    },
+    {
+      "id": "m03",
+      "title": "合同版本与交易价分摊",
+      "ability": "合同版本按生效日钉住、SSP 比例分摊、尾差归属确定",
+      "depends_on": [
+        "m01",
+        "m02"
+      ],
+      "checkpoint": {
+        "kind": "judge",
+        "cases": [
+          "case_02_contracts"
+        ],
+        "command": "python harbor/kelpl/tests/judge_runner.py --solution harbor/kelpl/solution --case case_02_contracts",
+        "pass_criteria": "case_02_contracts PASS 且 exit=0",
+        "evidence": "proof/A4/milestones/m03.log"
+      }
+    },
+    {
+      "id": "m04",
+      "title": "按日计费、跨期切分与贷项",
+      "ability": "按 UTC 自然月按日切分、整数分、贷项比例重算与尾差可追",
+      "depends_on": [
+        "m03"
+      ],
+      "checkpoint": {
+        "kind": "judge",
+        "cases": [
+          "case_03_billing"
+        ],
+        "command": "python harbor/kelpl/tests/judge_runner.py --solution harbor/kelpl/solution --case case_03_billing",
+        "pass_criteria": "case_03_billing PASS 且 exit=0",
+        "evidence": "proof/A4/milestones/m04.log"
+      }
+    },
+    {
+      "id": "m05",
+      "title": "收入确认与 UTC 期间边界",
+      "ability": "按进度或交付点确认、UTC 期间归属、提前/延迟调整与负向冲回",
+      "depends_on": [
+        "m04"
+      ],
+      "checkpoint": {
+        "kind": "judge",
+        "cases": [
+          "case_04_recognition"
+        ],
+        "command": "python harbor/kelpl/tests/judge_runner.py --solution harbor/kelpl/solution --case case_04_recognition",
+        "pass_criteria": "case_04_recognition PASS 且 exit=0",
+        "evidence": "proof/A4/milestones/m05.log"
+      }
+    },
+    {
+      "id": "m06",
+      "title": "递延收入滚动",
+      "ability": "期初+账单-确认+折算差，逐项可追，负余额拒绝",
+      "depends_on": [
+        "m05"
+      ],
+      "checkpoint": {
+        "kind": "judge",
+        "cases": [
+          "case_05_deferred"
+        ],
+        "command": "python harbor/kelpl/tests/judge_runner.py --solution harbor/kelpl/solution --case case_05_deferred",
+        "pass_criteria": "case_05_deferred PASS 且 exit=0",
+        "evidence": "proof/A4/milestones/m06.log"
+      }
+    },
+    {
+      "id": "m07",
+      "title": "可变对价与返利",
+      "ability": "批准区间校验、超限拒绝、追溯与前瞻修订区分及尾差",
+      "depends_on": [
+        "m06"
+      ],
+      "checkpoint": {
+        "kind": "judge",
+        "cases": [
+          "case_06_variable"
+        ],
+        "command": "python harbor/kelpl/tests/judge_runner.py --solution harbor/kelpl/solution --case case_06_variable",
+        "pass_criteria": "case_06_variable PASS 且 exit=0",
+        "evidence": "proof/A4/milestones/m07.log"
+      }
+    },
+    {
+      "id": "m08",
+      "title": "内部交易抵销、折算与汇兑",
+      "ability": "多主体内部交易标记、双向对账抵销、锁定汇率折算与汇兑差",
+      "depends_on": [
+        "m07"
+      ],
+      "checkpoint": {
+        "kind": "judge",
+        "cases": [
+          "case_07_intercompany"
+        ],
+        "command": "python harbor/kelpl/tests/judge_runner.py --solution harbor/kelpl/solution --case case_07_intercompany",
+        "pass_criteria": "case_07_intercompany PASS 且 exit=0",
+        "evidence": "proof/A4/milestones/m08.log"
+      }
+    },
+    {
+      "id": "m09",
+      "title": "月结锁期、迟来调整与事件幂等",
+      "ability": "锁期阻止新分录与过账，迟来调整只记开放期间并留审计，试算平衡；outbox 至少一次+消费幂等",
+      "depends_on": [
+        "m02",
+        "m08"
+      ],
+      "checkpoint": {
+        "kind": "judge",
+        "cases": [
+          "case_08_close",
+          "case_09_outbox"
+        ],
+        "command": "python harbor/kelpl/tests/judge_runner.py --solution harbor/kelpl/solution --case case_08_close,case_09_outbox",
+        "pass_criteria": "case_08_close 与 case_09_outbox 均 PASS 且 exit=0",
+        "evidence": "proof/A4/milestones/m09.log"
+      }
+    },
+    {
+      "id": "m10",
+      "title": "旧库迁移与割接",
+      "ability": "NVARCHAR 金额、去重、在途批隔离、按主体期间对账失配拒切、旧站只读",
+      "depends_on": [
+        "m01",
+        "m09"
+      ],
+      "checkpoint": {
+        "kind": "judge",
+        "cases": [
+          "case_10_migration"
+        ],
+        "command": "python harbor/kelpl/tests/judge_runner.py --solution harbor/kelpl/solution --case case_10_migration",
+        "pass_criteria": "case_10_migration PASS 且 exit=0",
+        "evidence": "proof/A4/milestones/m10.log"
+      }
+    }
+  ]
+}

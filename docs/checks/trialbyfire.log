@@ -1,0 +1,11 @@
+COMMAND: C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe harbor/trialbyfire
+CWD: E:\AI接单\Clawhunt-3\delivery\work\16845\kelpledger
+STARTED_UTC: 2026-12-29T12:02:05Z
+--- stdout ---
+LEDGER_OK cases=10 oracle=10/10 empty=0/10
+--- stderr ---
+
+--- end ---
+EXIT=0
+FINISHED_UTC: 2026-12-29T12:02:18Z
+DURATION_MS: 12741.4

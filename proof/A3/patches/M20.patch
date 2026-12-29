@@ -1,0 +1,11 @@
+--- a/kelpl/earnd.py
++++ b/kelpl/earnd.py
+@@ -184,7 +184,7 @@
+         delta = new - old
+         if basis == "retrospective":
+             schedule = [delta] + [0] * (remaining_periods - 1)
+-            catch_up = delta
++            catch_up = 0
+         else:
+             q, r = divmod(delta, remaining_periods)
+             schedule = [q] * (remaining_periods - 1) + [q + r]

@@ -1,0 +1,274 @@
+[
+  {
+    "id": "M01",
+    "domain": "auth",
+    "file": "auth.py",
+    "find": "        if p.entity_id != entity_id:",
+    "replace": "        if False:",
+    "note": "cross-entity isolation removed"
+  },
+  {
+    "id": "M02",
+    "domain": "auth",
+    "file": "auth.py",
+    "find": "        if p.actor_id == entry[\"maker\"]:",
+    "replace": "        if False:",
+    "note": "self-review allowed"
+  },
+  {
+    "id": "M03",
+    "domain": "auth",
+    "file": "auth.py",
+    "find": "        if p.actor_id in (entry[\"maker\"], entry[\"reviewer\"]):",
+    "replace": "        if False:",
+    "note": "poster may equal maker or reviewer"
+  },
+  {
+    "id": "M04",
+    "domain": "auth",
+    "file": "auth.py",
+    "find": "    if total_debit != total_credit:",
+    "replace": "    if False:",
+    "note": "unbalanced journals accepted"
+  },
+  {
+    "id": "M05",
+    "domain": "contract",
+    "file": "contractd.py",
+    "find": "        eligible = [v for v in versions if v.effective_date <= as_of]",
+    "replace": "        eligible = versions",
+    "note": "version effective date ignored"
+  },
+  {
+    "id": "M06",
+    "domain": "contract",
+    "file": "contractd.py",
+    "find": "            residual_to = sorted(cv.obligations, key=lambda o: (-floors[o.obligation_id], o.obligation_id))[0].obligation_id",
+    "replace": "            residual_to = sorted(cv.obligations, key=lambda o: (-floors[o.obligation_id], o.obligation_id), reverse=True)[0].obligation_id",
+    "note": "residual assigned to lexicographically largest obligation on ties"
+  },
+  {
+    "id": "M07",
+    "domain": "contract",
+    "file": "contractd.py",
+    "find": "        floors = {o.obligation_id: cv.transaction_price * o.ssp // total_ssp for o in cv.obligations}",
+    "replace": "        floors = {o.obligation_id: cv.transaction_price * o.ssp // total_ssp + 1 for o in cv.obligations}",
+    "note": "allocation floors inflated by one"
+  },
+  {
+    "id": "M08",
+    "domain": "contract",
+    "file": "contractd.py",
+    "find": "        if effective_date <= last.effective_date:",
+    "replace": "        if effective_date < last.effective_date:",
+    "note": "same-day amendment allowed"
+  },
+  {
+    "id": "M09",
+    "domain": "billing",
+    "file": "billing.py",
+    "find": "        seg_end = min(end, nxt - timedelta(days=1))",
+    "replace": "        seg_end = min(end, nxt)",
+    "note": "month segment includes first day of next month"
+  },
+  {
+    "id": "M10",
+    "domain": "billing",
+    "file": "billing.py",
+    "find": "            amount = daily_rate * days",
+    "replace": "            amount = daily_rate * (days - 1)",
+    "note": "daily amount loses one day per month segment"
+  },
+  {
+    "id": "M11",
+    "domain": "billing",
+    "file": "billing.py",
+    "find": "            if self._invoice_sigs.get(key) == sig:",
+    "replace": "            if True:",
+    "note": "conflicting duplicate bill silently returns original"
+  },
+  {
+    "id": "M12",
+    "domain": "billing",
+    "file": "billing.py",
+    "find": "            idx = max(range(len(floors)), key=lambda i: (floors[i], -i))",
+    "replace": "            idx = 0",
+    "note": "credit residual always assigned to first line"
+  },
+  {
+    "id": "M13",
+    "domain": "recognition",
+    "file": "earnd.py",
+    "find": "    dt = dt.astimezone(timezone.utc)\n    return f\"{dt.year:04d}-{dt.month:02d}\"",
+    "replace": "    return f\"{dt.year:04d}-{dt.month:02d}\"",
+    "note": "UTC normalisation skipped"
+  },
+  {
+    "id": "M14",
+    "domain": "recognition",
+    "file": "earnd.py",
+    "find": "        return amount if dt.astimezone(timezone.utc).date() <= period_end else 0",
+    "replace": "        return amount",
+    "note": "point revenue recognised before delivery"
+  },
+  {
+    "id": "M15",
+    "domain": "recognition",
+    "file": "earnd.py",
+    "find": "        return int((Decimal(amount) * pct / Decimal(100)).quantize(Decimal(\"1\"), rounding=ROUND_HALF_UP))",
+    "replace": "        return int(Decimal(amount) * pct / Decimal(100))",
+    "note": "progress revenue truncated instead of half-up"
+  },
+  {
+    "id": "M16",
+    "domain": "recognition",
+    "file": "earnd.py",
+    "find": "            entries[oid] = target - prev",
+    "replace": "            entries[oid] = max(0, target - prev)",
+    "note": "reversal of prior revenue suppressed"
+  },
+  {
+    "id": "M17",
+    "domain": "deferred",
+    "file": "earnd.py",
+    "find": "    end = begin + billed - recognized + fx_adjustment",
+    "replace": "    end = begin + billed - recognized - fx_adjustment",
+    "note": "FX movement sign inverted"
+  },
+  {
+    "id": "M18",
+    "domain": "deferred",
+    "file": "earnd.py",
+    "find": "    if end < 0:",
+    "replace": "    if end < -1:",
+    "note": "deferred balance of minus one accepted"
+  },
+  {
+    "id": "M19",
+    "domain": "variable",
+    "file": "earnd.py",
+    "find": "        if estimate < bounds[0] or estimate > bounds[1]:",
+    "replace": "        if estimate < bounds[0]:",
+    "note": "variable consideration upper cap not enforced"
+  },
+  {
+    "id": "M20",
+    "domain": "variable",
+    "file": "earnd.py",
+    "find": "            catch_up = delta",
+    "replace": "            catch_up = 0",
+    "note": "retrospective revision loses catch-up"
+  },
+  {
+    "id": "M21",
+    "domain": "variable",
+    "file": "earnd.py",
+    "find": "            schedule = [q] * (remaining_periods - 1) + [q + r]",
+    "replace": "            schedule = [q] * remaining_periods",
+    "note": "prospective revision drops residual"
+  },
+  {
+    "id": "M22",
+    "domain": "intercompany",
+    "file": "closed.py",
+    "find": "    value = (Decimal(amount_minor) * Decimal(rate_micro) / Decimal(1_000_000)).quantize(Decimal(\"1\"), rounding=ROUND_HALF_UP)\n    return int(value)",
+    "replace": "    return int(Decimal(amount_minor) * Decimal(rate_micro) / Decimal(1_000_000))",
+    "note": "FX conversion truncated"
+  },
+  {
+    "id": "M23",
+    "domain": "intercompany",
+    "file": "closed.py",
+    "find": "    diff = settled_reporting_minor - converted",
+    "replace": "    diff = converted - settled_reporting_minor",
+    "note": "settlement FX difference sign inverted"
+  },
+  {
+    "id": "M24",
+    "domain": "intercompany",
+    "file": "closed.py",
+    "find": "        if len(values) != 2 or values[0] != values[1]:",
+    "replace": "        if len(values) != 2:",
+    "note": "intercompany mismatch treated as reconciled"
+  },
+  {
+    "id": "M25",
+    "domain": "intercompany",
+    "file": "closed.py",
+    "find": "        {\"entity_id\": r[\"entity_id\"], \"counterparty_id\": r[\"counterparty_id\"], \"account\": r[\"account\"], \"amount\": -r[\"amount\"]}",
+    "replace": "        {\"entity_id\": r[\"entity_id\"], \"counterparty_id\": r[\"counterparty_id\"], \"account\": r[\"account\"], \"amount\": r[\"amount\"]}",
+    "note": "elimination sign inverted"
+  },
+  {
+    "id": "M26",
+    "domain": "close",
+    "file": "closed.py",
+    "find": "        if period in locked:",
+    "replace": "        if False:",
+    "note": "period can be locked twice"
+  },
+  {
+    "id": "M27",
+    "domain": "close",
+    "file": "closed.py",
+    "find": "        if open_period <= locked_period:",
+    "replace": "        if False:",
+    "note": "adjustment may target the locked period"
+  },
+  {
+    "id": "M28",
+    "domain": "close",
+    "file": "closed.py",
+    "find": "        validate_period(period)\n        if self.is_locked(entity_id, period):\n            raise KelpError(\"E_LOCKED\", \"period is locked\", 423)",
+    "replace": "        validate_period(period)\n        if False:\n            raise KelpError(\"E_LOCKED\", \"period is locked\", 423)",
+    "note": "assert_open never blocks"
+  },
+  {
+    "id": "M29",
+    "domain": "outbox",
+    "file": "outbox.py",
+    "find": "            if event_id not in self._processed:",
+    "replace": "            if True:",
+    "note": "consumer dedupe removed"
+  },
+  {
+    "id": "M30",
+    "domain": "outbox",
+    "file": "outbox.py",
+    "find": "        if crash_after is not None and published >= crash_after:",
+    "replace": "        if crash_after is not None and published > crash_after:",
+    "note": "crash point moved after relayed marker"
+  },
+  {
+    "id": "M31",
+    "domain": "migration",
+    "file": "migration.py",
+    "find": "raw).replace(\",\", \"\")",
+    "replace": "raw)",
+    "note": "thousands separator not stripped"
+  },
+  {
+    "id": "M32",
+    "domain": "migration",
+    "file": "migration.py",
+    "find": "    return int((value * Decimal(100)).quantize(Decimal(\"1\"), rounding=ROUND_HALF_UP))",
+    "replace": "    return int(value * Decimal(100))",
+    "note": "legacy amount truncated instead of half-up"
+  },
+  {
+    "id": "M33",
+    "domain": "migration",
+    "file": "migration.py",
+    "find": "        if bill[\"batch\"] in inflight_set:",
+    "replace": "        if False:",
+    "note": "in-flight batch rows loaded"
+  },
+  {
+    "id": "M34",
+    "domain": "migration",
+    "file": "migration.py",
+    "find": "    approved = mismatch_count == 0 and len(deduped[\"conflicts\"]) == 0",
+    "replace": "    approved = mismatch_count == 0",
+    "note": "conflicting duplicates no longer block cutover"
+  }
+]

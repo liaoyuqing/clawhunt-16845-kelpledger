@@ -1,0 +1,11 @@
+COMMAND: C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe kelp/packenv
+CWD: E:\AI接单\Clawhunt-3\delivery\work\16845\kelpledger
+STARTED_UTC: 2026-12-29T12:01:48Z
+--- stdout ---
+KELP_ENV boot=3 offline=yes digest=same
+--- stderr ---
+
+--- end ---
+EXIT=0
+FINISHED_UTC: 2026-12-29T12:02:05Z
+DURATION_MS: 16915.4

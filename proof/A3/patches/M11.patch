@@ -1,0 +1,11 @@
+--- a/kelpl/billing.py
++++ b/kelpl/billing.py
+@@ -72,7 +72,7 @@
+         sig = (contract_id, service_start, service_end, daily_rate, issued_on, currency)
+         key = (entity_id, bill_id)
+         if key in self._invoices:
+-            if self._invoice_sigs.get(key) == sig:
++            if True:
+                 return copy.deepcopy(self._invoices[key])
+             raise KelpError("E_DUPLICATE", "bill_id already used with different terms", 409)
+         lines = []

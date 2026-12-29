@@ -1,0 +1,24 @@
+MUTATION M26 domain=close file=closed.py
+note=period can be locked twice
+find_occurrences=1
+status=killed exit_code=1 first_failed=case_08_close elapsed_ms=3012.1
+--- judge stdout ---
+CASE case_01_auth PASS tests=5 failures=0 errors=0
+CASE case_02_contracts PASS tests=5 failures=0 errors=0
+CASE case_03_billing PASS tests=5 failures=0 errors=0
+CASE case_04_recognition PASS tests=5 failures=0 errors=0
+CASE case_05_deferred PASS tests=4 failures=0 errors=0
+CASE case_06_variable PASS tests=5 failures=0 errors=0
+CASE case_07_intercompany PASS tests=5 failures=0 errors=0
+CASE case_08_close FAIL tests=5 failures=1 errors=0
+  Traceback (most recent call last):
+    File "E:\AI接单\Clawhunt-3\delivery\work\16845\kelpledger\harbor\kelpl\tests\test_ledger.py", line 422, in test_lock_permissions_and_duplicate
+      self.assert_code("E_VERSION", ledger.lock_period, "closer", "E1", "2024-01")
+    File "E:\AI接单\Clawhunt-3\delivery\work\16845\kelpledger\harbor\kelpl\tests\test_ledger.py", line 19, in assert_code
+      with self.assertRaises(KelpError) as ctx:
+  AssertionError: KelpError not raised
+CASE case_09_outbox PASS tests=5 failures=0 errors=0
+CASE case_10_migration PASS tests=6 failures=0 errors=0
+SUMMARY cases=10 passed=9/10 tests=49/50
+--- judge stderr (tail) ---
+

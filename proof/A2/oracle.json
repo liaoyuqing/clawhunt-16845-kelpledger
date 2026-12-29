@@ -1,0 +1,129 @@
+{
+  "cases_total": 10,
+  "cases_passed": 10,
+  "tests_total": 50,
+  "tests_passed": 50,
+  "all_passed": true,
+  "cases": [
+    {
+      "id": "case_01_auth",
+      "class": "Case01Auth",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": true,
+      "tests_passed": 5,
+      "problems": [],
+      "exit_code": 0
+    },
+    {
+      "id": "case_02_contracts",
+      "class": "Case02Contracts",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": true,
+      "tests_passed": 5,
+      "problems": [],
+      "exit_code": 0
+    },
+    {
+      "id": "case_03_billing",
+      "class": "Case03Billing",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": true,
+      "tests_passed": 5,
+      "problems": [],
+      "exit_code": 0
+    },
+    {
+      "id": "case_04_recognition",
+      "class": "Case04Recognition",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": true,
+      "tests_passed": 5,
+      "problems": [],
+      "exit_code": 0
+    },
+    {
+      "id": "case_05_deferred",
+      "class": "Case05Deferred",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": true,
+      "tests_passed": 4,
+      "problems": [],
+      "exit_code": 0
+    },
+    {
+      "id": "case_06_variable",
+      "class": "Case06Variable",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": true,
+      "tests_passed": 5,
+      "problems": [],
+      "exit_code": 0
+    },
+    {
+      "id": "case_07_intercompany",
+      "class": "Case07Intercompany",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": true,
+      "tests_passed": 5,
+      "problems": [],
+      "exit_code": 0
+    },
+    {
+      "id": "case_08_close",
+      "class": "Case08Close",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": true,
+      "tests_passed": 5,
+      "problems": [],
+      "exit_code": 0
+    },
+    {
+      "id": "case_09_outbox",
+      "class": "Case09Outbox",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": true,
+      "tests_passed": 5,
+      "problems": [],
+      "exit_code": 0
+    },
+    {
+      "id": "case_10_migration",
+      "class": "Case10Migration",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": true,
+      "tests_passed": 6,
+      "problems": [],
+      "exit_code": 0
+    }
+  ]
+}

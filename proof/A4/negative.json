@@ -1,0 +1,11 @@
+{
+  "missing_node": {
+    "rejected": true,
+    "reason": "expected 10 nodes, got 9"
+  },
+  "cycle": {
+    "rejected": true,
+    "reason": "cycle detected in milestone DAG"
+  },
+  "ok": true
+}

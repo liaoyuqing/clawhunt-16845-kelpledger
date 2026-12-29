@@ -1,0 +1,10 @@
+--- a/kelpl/earnd.py
++++ b/kelpl/earnd.py
+@@ -41,7 +41,6 @@
+         raise KelpError("E_VALIDATION", "invalid timestamp", 422)
+     if dt.tzinfo is None:
+         raise KelpError("E_VALIDATION", "timestamp must include a UTC offset", 422)
+-    dt = dt.astimezone(timezone.utc)
+     return f"{dt.year:04d}-{dt.month:02d}"
+ 
+ 

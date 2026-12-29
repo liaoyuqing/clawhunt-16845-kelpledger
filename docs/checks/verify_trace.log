@@ -1,0 +1,14 @@
+COMMAND: C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe audit/verify_trace.py --file proof/A5/trial.jsonl --file proof/A5/probes.jsonl --seal proof/A5/seal.json
+CWD: E:\AI接单\Clawhunt-3\delivery\work\16845\kelpledger
+STARTED_UTC: 2026-12-29T12:05:42Z
+--- stdout ---
+CHAIN OK file=proof/A5/trial.jsonl records=3 last_hash=582acba0517fd9ae68499505d0e6583cee2ce6954d1e02fa1abe4a53525b4251
+CHAIN OK file=proof/A5/probes.jsonl records=10 last_hash=146f4f215b54e5c997d3255868d7cd6b76af63779c28ec2e0bdeeaa7d3b8c2e9
+SEAL OK sealed=1 files=2 combined=3ce2dda126bbd4db
+TRACE_OK sealed=1 files=2
+--- stderr ---
+
+--- end ---
+EXIT=0
+FINISHED_UTC: 2026-12-29T12:05:42Z
+DURATION_MS: 373.5

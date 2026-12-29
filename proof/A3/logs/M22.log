@@ -1,0 +1,22 @@
+MUTATION M22 domain=intercompany file=closed.py
+note=FX conversion truncated
+find_occurrences=1
+status=killed exit_code=1 first_failed=case_07_intercompany elapsed_ms=2785.1
+--- judge stdout ---
+CASE case_01_auth PASS tests=5 failures=0 errors=0
+CASE case_02_contracts PASS tests=5 failures=0 errors=0
+CASE case_03_billing PASS tests=5 failures=0 errors=0
+CASE case_04_recognition PASS tests=5 failures=0 errors=0
+CASE case_05_deferred PASS tests=4 failures=0 errors=0
+CASE case_06_variable PASS tests=5 failures=0 errors=0
+CASE case_07_intercompany FAIL tests=5 failures=1 errors=0
+  Traceback (most recent call last):
+    File "E:\AI接单\Clawhunt-3\delivery\work\16845\kelpledger\harbor\kelpl\tests\test_ledger.py", line 348, in test_fx_conversion_half_up
+      self.assertEqual(convert(101, 1085000), 110)
+  AssertionError: 109 != 110
+CASE case_08_close PASS tests=5 failures=0 errors=0
+CASE case_09_outbox PASS tests=5 failures=0 errors=0
+CASE case_10_migration PASS tests=6 failures=0 errors=0
+SUMMARY cases=10 passed=9/10 tests=49/50
+--- judge stderr (tail) ---
+

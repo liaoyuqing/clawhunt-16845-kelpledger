@@ -1,0 +1,11 @@
+--- a/kelpl/closed.py
++++ b/kelpl/closed.py
+@@ -91,7 +91,7 @@
+         validate_period(period)
+         p = self.journal.require(actor, entity_id, "closer", "admin")
+         locked = self._locked.setdefault(entity_id, set())
+-        if period in locked:
++        if False:
+             raise KelpError("E_VERSION", "period already locked", 409)
+         locked.add(period)
+         return {"entity_id": entity_id, "period": period, "locked": True, "locked_by": p.actor_id}

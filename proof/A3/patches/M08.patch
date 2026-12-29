@@ -1,0 +1,11 @@
+--- a/kelpl/contractd.py
++++ b/kelpl/contractd.py
+@@ -119,7 +119,7 @@
+         price = _validate_price(transaction_price)
+         obs = _coerce_obligations(obligations)
+         last = versions[-1]
+-        if effective_date <= last.effective_date:
++        if effective_date < last.effective_date:
+             raise KelpError("E_VALIDATION", "effective_date must follow the previous version", 422)
+         cv = ContractVersion(entity_id, contract_id, last.customer_id, last.version + 1, effective_date, price, last.currency, obs)
+         versions.append(cv)

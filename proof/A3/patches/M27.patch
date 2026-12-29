@@ -1,0 +1,11 @@
+--- a/kelpl/closed.py
++++ b/kelpl/closed.py
+@@ -110,7 +110,7 @@
+         p = self.journal.require(actor, entity_id, "poster")
+         if locked_period not in self._locked.get(entity_id, set()):
+             raise KelpError("E_VALIDATION", "locked_period is not locked", 422)
+-        if open_period <= locked_period:
++        if False:
+             raise KelpError("E_VALIDATION", "open_period must follow locked_period", 422)
+         if self.is_locked(entity_id, open_period):
+             raise KelpError("E_LOCKED", "open_period is locked", 423)

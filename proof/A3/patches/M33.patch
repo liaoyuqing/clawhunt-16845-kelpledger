@@ -1,0 +1,11 @@
+--- a/kelpl/migration.py
++++ b/kelpl/migration.py
+@@ -93,7 +93,7 @@
+     loaded: dict[str, dict] = {}
+     quarantined = []
+     for bill in deduped["bills"]:
+-        if bill["batch"] in inflight_set:
++        if False:
+             quarantined.append({"bill_id": bill["bill_id"], "entity": bill["entity"], "period": bill["period"], "batch": bill["batch"], "reason": "inflight_batch"})
+             continue
+         if bill["status"] != "posted":

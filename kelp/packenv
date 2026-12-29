@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 KelpLedger benchmark contributors
+"""AC1 gate: build the Harbor environment image and boot it three times offline."""
+import json
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ENV_DIR = ROOT / "harbor" / "kelpl" / "environment"
+OUT = ROOT / "proof" / "A1"
+IMAGE = "kelpl-env:16845"
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def main() -> int:
+    OUT.mkdir(parents=True, exist_ok=True)
+    started = utc_now()
+    log = [f"started_utc={started}", f"image={IMAGE}"]
+    build = subprocess.run(["docker", "build", "--pull=false", "-t", IMAGE, "-f", str(ENV_DIR / "Dockerfile"), str(ENV_DIR)], capture_output=True, text=True, timeout=300)
+    (OUT / "docker-build.log").write_text(build.stdout + "\n" + build.stderr, encoding="utf-8")
+    log.append(f"docker_build_exit={build.returncode}")
+    if build.returncode != 0:
+        tail = (build.stderr or build.stdout).strip().splitlines()[-8:]
+        log.extend(tail)
+        final = "KELP_ENV build=failed boot=0 offline=unknown digest=unknown"
+        log.append(final)
+        (OUT / "coldboot.log").write_text("\n".join(log) + "\n", encoding="utf-8")
+        print(final)
+        for line in tail:
+            print(line, file=sys.stderr)
+        return 1
+    boots = []
+    for run in (1, 2, 3):
+        cmd = [
+            "docker", "run", "--rm", "--network", "none", "--read-only", "--cap-drop", "ALL",
+            "--security-opt", "no-new-privileges", "--user", "10001:10001",
+            "--tmpfs", "/tmp:rw,noexec,nosuid,size=16m", IMAGE,
+        ]
+        t0 = time.time()
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+        elapsed_ms = round((time.time() - t0) * 1000, 1)
+        payload = None
+        for line in proc.stdout.splitlines():
+            line = line.strip()
+            if line.startswith("{"):
+                try:
+                    payload = json.loads(line)
+                except json.JSONDecodeError:
+                    payload = None
+        record = {"run": run, "exit_code": proc.returncode, "elapsed_ms": elapsed_ms, "payload": payload, "stderr": proc.stderr.strip()[-800:]}
+        boots.append(record)
+        log.append(f"--- boot {run} exit={proc.returncode} elapsed_ms={elapsed_ms} ---")
+        log.append(proc.stdout.strip())
+        if proc.stderr.strip():
+            log.append("stderr: " + proc.stderr.strip()[-800:])
+    ok_boots = all(b["exit_code"] == 0 and b["payload"] for b in boots)
+    digests = [b["payload"].get("tree_digest") for b in boots if b["payload"]]
+    digests_unique = len(set(digests)) if digests else 0
+    checks = {
+        "three_boots_exit_zero": len(boots) == 3 and ok_boots,
+        "uid_10001": all((b["payload"] or {}).get("uid") == 10001 for b in boots),
+        "egress_blocked": all((b["payload"] or {}).get("egress_blocked") is True for b in boots),
+        "root_read_only": all((b["payload"] or {}).get("root_read_only") is True for b in boots),
+        "seed_replay_equal": all((b["payload"] or {}).get("seed_replay_equal") is True for b in boots),
+        "synthetic": all((b["payload"] or {}).get("synthetic") is True for b in boots),
+        "digest_same": digests_unique == 1,
+    }
+    ok = all(checks.values())
+    offline = "yes" if checks["egress_blocked"] else "no"
+    digest_word = "same" if checks["digest_same"] else "differ"
+    final = f"KELP_ENV boot={sum(1 for b in boots if b['exit_code'] == 0)} offline={offline} digest={digest_word}"
+    result = {
+        "gate": "A1",
+        "command": "./kelp/packenv",
+        "image": IMAGE,
+        "base_image": "python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+        "started_utc": started,
+        "finished_utc": utc_now(),
+        "docker_build_exit": build.returncode,
+        "boots": boots,
+        "digest": digests[0] if digests else None,
+        "digests_unique": digests_unique,
+        "checks": checks,
+        "verdict": final,
+        "ok": ok,
+    }
+    (OUT / "env.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    log.append(final)
+    (OUT / "coldboot.log").write_text("\n".join(log) + "\n", encoding="utf-8")
+    print(final)
+    if not ok:
+        failed = [k for k, v in checks.items() if not v]
+        print("failed checks: " + ", ".join(failed), file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

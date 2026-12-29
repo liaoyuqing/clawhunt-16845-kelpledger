@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 KelpLedger benchmark contributors
+"""AC2 gate: reference solution passes all ten cases; empty skeleton passes none."""
+import json
+import os
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+JUDGE = ROOT / "harbor" / "kelpl" / "tests" / "judge_runner.py"
+ORACLE = ROOT / "harbor" / "kelpl" / "solution"
+EMPTY = ROOT / "harbor" / "kelpl" / "environment"
+OUT = ROOT / "proof" / "A2"
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def run_judge(name: str, solution: Path, json_path: Path) -> dict:
+    env = dict(os.environ)
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    cmd = [sys.executable, str(JUDGE), "--solution", str(solution), "--json", str(json_path)]
+    t0 = time.time()
+    proc = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=300)
+    elapsed_ms = round((time.time() - t0) * 1000, 1)
+    log = [f"command={cmd}", f"exit_code={proc.returncode}", f"elapsed_ms={elapsed_ms}", "--- stdout ---", proc.stdout.rstrip(), "--- stderr ---", proc.stderr.rstrip(), ""]
+    (OUT / f"{name}.log").write_text("\n".join(log), encoding="utf-8")
+    verdict = json.loads(json_path.read_text(encoding="utf-8"))
+    verdict["exit_code"] = proc.returncode
+    verdict["elapsed_ms"] = elapsed_ms
+    return verdict
+
+
+def main() -> int:
+    OUT.mkdir(parents=True, exist_ok=True)
+    started = utc_now()
+    oracle = run_judge("oracle", ORACLE, OUT / "oracle.json")
+    empty = run_judge("empty", EMPTY, OUT / "empty.json")
+    cases = 10
+    oracle_ok = oracle["cases_total"] == cases and oracle["cases_passed"] == oracle["cases_total"] and oracle["tests_total"] > 0 and oracle["tests_passed"] == oracle["tests_total"] and oracle["exit_code"] == 0
+    empty_ok = empty["cases_total"] == cases and empty["cases_passed"] == 0 and empty["exit_code"] != 0
+    ok = oracle_ok and empty_ok
+    verdict_line = f"LEDGER_OK cases={cases} oracle={oracle['cases_passed']}/{oracle['cases_total']} empty={empty['cases_passed']}/{empty['cases_total']}"
+    result = {
+        "gate": "A2",
+        "command": "./harbor/trialbyfire",
+        "started_utc": started,
+        "finished_utc": utc_now(),
+        "cases": cases,
+        "oracle": {"cases_passed": oracle["cases_passed"], "cases_total": oracle["cases_total"], "tests_passed": oracle["tests_passed"], "tests_total": oracle["tests_total"], "exit_code": oracle["exit_code"], "elapsed_ms": oracle["elapsed_ms"]},
+        "empty": {"cases_passed": empty["cases_passed"], "cases_total": empty["cases_total"], "tests_passed": empty["tests_passed"], "tests_total": empty["tests_total"], "exit_code": empty["exit_code"], "elapsed_ms": empty["elapsed_ms"]},
+        "verdict": verdict_line,
+        "ok": ok,
+        "logs": ["proof/A2/oracle.log", "proof/A2/empty.log", "proof/A2/oracle.json", "proof/A2/empty.json"],
+    }
+    (OUT / "verdict.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (OUT / "trialbyfire.log").write_text("\n".join([f"started_utc={started}", f"oracle_exit={oracle['exit_code']} cases={oracle['cases_passed']}/{oracle['cases_total']} tests={oracle['tests_passed']}/{oracle['tests_total']}", f"empty_exit={empty['exit_code']} cases={empty['cases_passed']}/{empty['cases_total']} tests={empty['tests_passed']}/{empty['tests_total']}", verdict_line, ""]) , encoding="utf-8")
+    print(verdict_line)
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,11 @@
+--- a/kelpl/contractd.py
++++ b/kelpl/contractd.py
+@@ -130,7 +130,7 @@
+         versions = self._versions.get((entity_id, contract_id))
+         if not versions:
+             raise KelpError("E_NOT_FOUND", "contract not found", 404)
+-        eligible = [v for v in versions if v.effective_date <= as_of]
++        eligible = versions
+         if not eligible:
+             raise KelpError("E_NOT_FOUND", "no contract version effective", 404)
+         return eligible[-1]

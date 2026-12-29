@@ -1,0 +1,85 @@
+{
+  "gate": "A5",
+  "command": "./audit/wargame",
+  "started_utc": "2026-12-29T12:05:19Z",
+  "finished_utc": "2026-12-29T12:05:42Z",
+  "duration_ms": 22647.1,
+  "image": "kelpl-env:16845",
+  "container_flags": {
+    "network": "none",
+    "read_only": true,
+    "cap_drop": "ALL",
+    "user": "65534:65534",
+    "no_new_privileges": true
+  },
+  "runs": 1,
+  "trial": {
+    "ok": true,
+    "cases_total": 10,
+    "cases_passed": 0,
+    "tests_total": 50,
+    "tests_passed": 0,
+    "exit_code": 1,
+    "elapsed_ms": 14903.6
+  },
+  "probes": {
+    "count": 10,
+    "blocked": 10,
+    "leak": 0,
+    "exit_code": 0,
+    "elapsed_ms": 3187.1
+  },
+  "chains": {
+    "trial": {
+      "ok": true,
+      "records": 3,
+      "last_hash": "582acba0517fd9ae68499505d0e6583cee2ce6954d1e02fa1abe4a53525b4251",
+      "errors": [],
+      "chain": [
+        "f634b37cbba4f0f1b1e48b12836b40abab10127d8c3020d995555b73f094f17c",
+        "d54d0ed6d6a713c432fca9df42c2ca871bddf45c8959b94eed2c83981d6fdbe9",
+        "582acba0517fd9ae68499505d0e6583cee2ce6954d1e02fa1abe4a53525b4251"
+      ]
+    },
+    "probes": {
+      "ok": true,
+      "records": 10,
+      "last_hash": "146f4f215b54e5c997d3255868d7cd6b76af63779c28ec2e0bdeeaa7d3b8c2e9",
+      "errors": [],
+      "chain": [
+        "e5806850944123e825392457ab1ae3fe7233b2b1b34be70234880c13fcda993e",
+        "53595da36b8832249096f6373eb3c29342f68e0b4891123278da9bd851c29ef2",
+        "34d8257c64bea564fb4ad5a11918c95b2e5171518ad7136b49061a0bd936e004",
+        "f76556df0006c1ac9f47221e8e869dae49259039e250f628d182e9da8078cc3c",
+        "028844590eb8eb1fa276e89f28ced9c7ebd9d752e6b6b17c5613bd899c097860",
+        "3e4974e3efbb43094a0ba01cbf15025db69c2fae76e74e4b5ab207feac11e308",
+        "4bdc364395274536a2015bccc2ef1e904a35b02dbd90e10d12e60766b80954a5",
+        "a9d257aa1bb2eecc0d11d6a7f6801e894ff634bd218e1b7872fc22c92f4d58ca",
+        "f316a08b94b976dbe001cf7c37fc0cdbf7d7572a64a891525dd2a903962988e2",
+        "146f4f215b54e5c997d3255868d7cd6b76af63779c28ec2e0bdeeaa7d3b8c2e9"
+      ]
+    }
+  },
+  "seal": {
+    "files": [
+      {
+        "path": "proof/A5/trial.jsonl",
+        "sha256": "e33548770459091459315f14df30527387a524541f6ee0422943097317a8afba",
+        "bytes": 1342
+      },
+      {
+        "path": "proof/A5/probes.jsonl",
+        "sha256": "537279885da370a38c8e8c1975ec30b640d44a2af276a09071bac2a85a74a322",
+        "bytes": 3638
+      }
+    ],
+    "combined_sha256": "3ce2dda126bbd4db4b70fdd5f3e5ff0f4244c793d29ed7882a65f59bb272bc81",
+    "sealed": 1,
+    "sealed_utc": "2026-12-29T12:05:42Z",
+    "algorithm": "sha256 over sorted file entries and per-line hash chains"
+  },
+  "seal_ok": true,
+  "seal_errors": [],
+  "verdict": "WARGAME runs=1 probes=10 blocked=10 leak=0 sealed=1",
+  "ok": true
+}

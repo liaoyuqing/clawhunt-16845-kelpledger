@@ -1,0 +1,11 @@
+--- a/kelpl/outbox.py
++++ b/kelpl/outbox.py
+@@ -89,7 +89,7 @@
+     for event in outbox.pending():
+         broker.publish(subject, event)
+         published += 1
+-        if crash_after is not None and published >= crash_after:
++        if crash_after is not None and published > crash_after:
+             raise RelayCrash(f"simulated relay crash after {published} publish(es)")
+         outbox.mark_relayed(event["event_id"])
+     return published

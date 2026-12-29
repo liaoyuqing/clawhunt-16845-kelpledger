@@ -1,0 +1,11 @@
+COMMAND: C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe kelp/licensecheck
+CWD: E:\AI接单\Clawhunt-3\delivery\work\16845\kelpledger
+STARTED_UTC: 2026-12-29T12:05:42Z
+--- stdout ---
+LICENSE_OK synthetic=all unknown=0 train=allow
+--- stderr ---
+
+--- end ---
+EXIT=0
+FINISHED_UTC: 2026-12-29T12:05:43Z
+DURATION_MS: 729.8

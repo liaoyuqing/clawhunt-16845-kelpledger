@@ -1,0 +1,199 @@
+{
+  "cases_total": 10,
+  "cases_passed": 3,
+  "tests_total": 50,
+  "tests_passed": 36,
+  "all_passed": false,
+  "cases": [
+    {
+      "id": "case_01_auth",
+      "class": "Case01Auth",
+      "tests": 5,
+      "failures": 0,
+      "errors": 4,
+      "skipped": 0,
+      "passed": false,
+      "tests_passed": 1,
+      "problems": [
+        {
+          "test": "test_cross_entity_is_hidden (test_ledger.Case01Auth.test_cross_entity_is_hidden)",
+          "last": "kelpl.errors.KelpError: E_VALIDATION: journal line is missing a required field"
+        },
+        {
+          "test": "test_post_requires_review (test_ledger.Case01Auth.test_post_requires_review)",
+          "last": "kelpl.errors.KelpError: E_VALIDATION: journal line is missing a required field"
+        },
+        {
+          "test": "test_returned_entries_are_copies (test_ledger.Case01Auth.test_returned_entries_are_copies)",
+          "last": "kelpl.errors.KelpError: E_VALIDATION: journal line is missing a required field"
+        },
+        {
+          "test": "test_three_way_segregation (test_ledger.Case01Auth.test_three_way_segregation)",
+          "last": "kelpl.errors.KelpError: E_VALIDATION: journal line is missing a required field"
+        }
+      ],
+      "exit_code": 1,
+      "worker_stderr_tail": "24-01\", self.lines())\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\blind\\sandbox\\kelpl\\auth.py\", line 69, in create_entry\n    normalized_lines = validate_lines(lines)\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\blind\\sandbox\\kelpl\\_util.py\", line 127, in validate_lines\n    fail(\"E_VALIDATION\", \"journal line is missing a required field\")\n  File \"E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\blind\\sandbox\\kelpl\\_util.py\", line 32, in fail\n    raise KelpError(code, message, _HTTP.get(code, 400))\nkelpl.errors.KelpError: E_VALIDATION: journal line is missing a required field\n\nTraceback (most recent call last):\n  File \"E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\kelpledger\\harbor\\kelpl\\tests\\test_ledger.py\", line 38, in test_three_way_segregation\n    entry = wf.create_entry(\"a\", \"E1\", \"2024-01\", self.lines(), \"initial\")\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\blind\\sandbox\\kelpl\\auth.py\", line 69, in create_entry\n    normalized_lines = validate_lines(lines)\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\blind\\sandbox\\kelpl\\_util.py\", line 127, in validate_lines\n    fail(\"E_VALIDATION\", \"journal line is missing a required field\")\n  File \"E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\blind\\sandbox\\kelpl\\_util.py\", line 32, in fail\n    raise KelpError(code, message, _HTTP.get(code, 400))\nkelpl.errors.KelpError: E_VALIDATION: journal line is missing a required field"
+    },
+    {
+      "id": "case_02_contracts",
+      "class": "Case02Contracts",
+      "tests": 5,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "passed": false,
+      "tests_passed": 4,
+      "problems": [
+        {
+          "test": "test_obligation_objects_and_duplicate_registration (test_ledger.Case02Contracts.test_obligation_objects_and_duplicate_registration)",
+          "last": "+ E_VERSION"
+        }
+      ],
+      "exit_code": 1,
+      "worker_stderr_tail": "Traceback (most recent call last):\n  File \"E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\kelpledger\\harbor\\kelpl\\tests\\test_ledger.py\", line 138, in test_obligation_objects_and_duplicate_registration\n    self.assert_code(\"E_VERSION\", cs.register, \"E1\", \"C1\", \"CUST-SYN-1\", \"USD\", 1001, obs, \"2024-01-01\")\n  File \"E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\kelpledger\\harbor\\kelpl\\tests\\test_ledger.py\", line 21, in assert_code\n    self.assertEqual(ctx.exception.code, code)\nAssertionError: 'E_DUPLICATE' != 'E_VERSION'\n- E_DUPLICATE\n+ E_VERSION"
+    },
+    {
+      "id": "case_03_billing",
+      "class": "Case03Billing",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": true,
+      "tests_passed": 5,
+      "problems": [],
+      "exit_code": 0
+    },
+    {
+      "id": "case_04_recognition",
+      "class": "Case04Recognition",
+      "tests": 5,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "passed": false,
+      "tests_passed": 4,
+      "problems": [
+        {
+          "test": "test_progress_reversal_and_half_up (test_ledger.Case04Recognition.test_progress_reversal_and_half_up)",
+          "last": "kelpl.errors.KelpError: E_VALIDATION: progress must be an integer"
+        }
+      ],
+      "exit_code": 1,
+      "worker_stderr_tail": "Traceback (most recent call last):\n  File \"E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\kelpledger\\harbor\\kelpl\\tests\\test_ledger.py\", line 229, in test_progress_reversal_and_half_up\n    jan = rs.recognize(\"E1\", \"C5\", \"2024-01\", {\"O1\": {\"progress\": \"33.35\"}})\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\blind\\sandbox\\kelpl\\earnd.py\", line 68, in recognize\n    evidence = self._validate_evidence(evidence)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\blind\\sandbox\\kelpl\\earnd.py\", line 57, in _validate_evidence\n    require_int(progress, \"progress\", minimum=0, maximum=100)\n  File \"E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\blind\\sandbox\\kelpl\\_util.py\", line 43, in require_int\n    fail(code, f\"{name} must be an integer\")\n  File \"E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\blind\\sandbox\\kelpl\\_util.py\", line 32, in fail\n    raise KelpError(code, message, _HTTP.get(code, 400))\nkelpl.errors.KelpError: E_VALIDATION: progress must be an integer"
+    },
+    {
+      "id": "case_05_deferred",
+      "class": "Case05Deferred",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": true,
+      "tests_passed": 4,
+      "problems": [],
+      "exit_code": 0
+    },
+    {
+      "id": "case_06_variable",
+      "class": "Case06Variable",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": true,
+      "tests_passed": 5,
+      "problems": [],
+      "exit_code": 0
+    },
+    {
+      "id": "case_07_intercompany",
+      "class": "Case07Intercompany",
+      "tests": 5,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "passed": false,
+      "tests_passed": 4,
+      "problems": [
+        {
+          "test": "test_intercompany_elimination_matched (test_ledger.Case07Intercompany.test_intercompany_elimination_matched)",
+          "last": "AssertionError: 217000 != 108500"
+        }
+      ],
+      "exit_code": 1,
+      "worker_stderr_tail": "Traceback (most recent call last):\n  File \"E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\kelpledger\\harbor\\kelpl\\tests\\test_ledger.py\", line 373, in test_intercompany_elimination_matched\n    self.assertEqual(pair[\"total\"], 108500)\nAssertionError: 217000 != 108500"
+    },
+    {
+      "id": "case_08_close",
+      "class": "Case08Close",
+      "tests": 5,
+      "failures": 0,
+      "errors": 4,
+      "skipped": 0,
+      "passed": false,
+      "tests_passed": 1,
+      "problems": [
+        {
+          "test": "test_adjustment_validation (test_ledger.Case08Close.test_adjustment_validation)",
+          "last": "kelpl.errors.KelpError: E_VALIDATION: journal line is missing a required field"
+        },
+        {
+          "test": "test_late_adjustment_books_in_open_period_with_audit (test_ledger.Case08Close.test_late_adjustment_books_in_open_period_with_audit)",
+          "last": "kelpl.errors.KelpError: E_VALIDATION: journal line is missing a required field"
+        },
+        {
+          "test": "test_lock_permissions_and_duplicate (test_ledger.Case08Close.test_lock_permissions_and_duplicate)",
+          "last": "kelpl.errors.KelpError: E_VALIDATION: journal line is missing a required field"
+        },
+        {
+          "test": "test_locked_period_blocks_new_entries_and_post (test_ledger.Case08Close.test_locked_period_blocks_new_entries_and_post)",
+          "last": "kelpl.errors.KelpError: E_VALIDATION: journal line is missing a required field"
+        }
+      ],
+      "exit_code": 1,
+      "worker_stderr_tail": "\\delivery\\work\\16845\\blind\\sandbox\\kelpl\\_util.py\", line 32, in fail\n    raise KelpError(code, message, _HTTP.get(code, 400))\nkelpl.errors.KelpError: E_VALIDATION: journal line is missing a required field\n\nTraceback (most recent call last):\n  File \"E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\kelpledger\\harbor\\kelpl\\tests\\test_ledger.py\", line 429, in test_locked_period_blocks_new_entries_and_post\n    self._posted_jan(ledger)\n  File \"E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\kelpledger\\harbor\\kelpl\\tests\\test_ledger.py\", line 412, in _posted_jan\n    entry = ledger.create_entry(\"maker\", \"E1\", \"2024-01\", self.lines(\"rent\", \"payable\", 500), \"rent\")\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\blind\\sandbox\\kelpl\\engine.py\", line 43, in create_entry\n    return self.journal.create_entry(actor, entity_id, period, lines, memo)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\blind\\sandbox\\kelpl\\auth.py\", line 69, in create_entry\n    normalized_lines = validate_lines(lines)\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\blind\\sandbox\\kelpl\\_util.py\", line 127, in validate_lines\n    fail(\"E_VALIDATION\", \"journal line is missing a required field\")\n  File \"E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\blind\\sandbox\\kelpl\\_util.py\", line 32, in fail\n    raise KelpError(code, message, _HTTP.get(code, 400))\nkelpl.errors.KelpError: E_VALIDATION: journal line is missing a required field"
+    },
+    {
+      "id": "case_09_outbox",
+      "class": "Case09Outbox",
+      "tests": 5,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "passed": false,
+      "tests_passed": 4,
+      "problems": [
+        {
+          "test": "test_consumer_is_idempotent_across_redelivery (test_ledger.Case09Outbox.test_consumer_is_idempotent_across_redelivery)",
+          "last": "AttributeError: 'Consumer' object has no attribute 'calls'"
+        }
+      ],
+      "exit_code": 1,
+      "worker_stderr_tail": "Traceback (most recent call last):\n  File \"E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\kelpledger\\harbor\\kelpl\\tests\\test_ledger.py\", line 527, in test_consumer_is_idempotent_across_redelivery\n    self.assertEqual(consumer.calls, [\"evt-A\"])\n                     ^^^^^^^^^^^^^^\nAttributeError: 'Consumer' object has no attribute 'calls'"
+    },
+    {
+      "id": "case_10_migration",
+      "class": "Case10Migration",
+      "tests": 6,
+      "failures": 1,
+      "errors": 1,
+      "skipped": 0,
+      "passed": false,
+      "tests_passed": 4,
+      "problems": [
+        {
+          "test": "test_migrate_quarantine_and_approve (test_ledger.Case10Migration.test_migrate_quarantine_and_approve)",
+          "last": "?                     ^ ++++   + +++"
+        },
+        {
+          "test": "test_migrate_conflict_and_mismatch_refused (test_ledger.Case10Migration.test_migrate_conflict_and_mismatch_refused)",
+          "last": "KeyError: 'status'"
+        }
+      ],
+      "exit_code": 1,
+      "worker_stderr_tail": "Traceback (most recent call last):\n  File \"E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\kelpledger\\harbor\\kelpl\\tests\\test_ledger.py\", line 605, in test_migrate_quarantine_and_approve\n    self.assertEqual(reasons, [\"inflight_batch\", \"status_pending\"])\nAssertionError: Lists differ: ['inflight_batch', 'not_posted'] != ['inflight_batch', 'status_pending']\n\nFirst differing element 1:\n'not_posted'\n'status_pending'\n\n- ['inflight_batch', 'not_posted']\n?                     ^^   ---\n\n+ ['inflight_batch', 'status_pending']\n?                     ^ ++++   + +++\n\n\nTraceback (most recent call last):\n  File \"E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\kelpledger\\harbor\\kelpl\\tests\\test_ledger.py\", line 631, in test_migrate_conflict_and_mismatch_refused\n    self.assertEqual(out2[\"reconciliation\"][0][\"status\"], \"mismatch\")\n                     ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^\nKeyError: 'status'"
+    }
+  ]
+}

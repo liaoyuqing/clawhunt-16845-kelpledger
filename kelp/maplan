@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 KelpLedger benchmark contributors
+"""AC4 gate: validate the milestone DAG and execute every node checkpoint."""
+import copy
+import hashlib
+import heapq
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DAG_PATH = ROOT / "plan" / "dag.json"
+JUDGE = ROOT / "harbor" / "kelpl" / "tests" / "judge_runner.py"
+SOLUTION = ROOT / "harbor" / "kelpl" / "solution"
+BOOTSTRAP = ROOT / "harbor" / "kelpl" / "environment" / "bootstrap.py"
+OUT = ROOT / "proof" / "A4"
+MILESTONES = OUT / "milestones"
+EXPECTED_NODES = 10
+
+
+class DagError(ValueError):
+    pass
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def validate_dag(dag: dict):
+    nodes = dag.get("nodes")
+    if not isinstance(nodes, list) or len(nodes) != EXPECTED_NODES:
+        raise DagError(f"expected {EXPECTED_NODES} nodes, got {len(nodes) if isinstance(nodes, list) else 'none'}")
+    by_id = {}
+    for node in nodes:
+        if not isinstance(node, dict) or not node.get("id"):
+            raise DagError("node without id")
+        nid = node["id"]
+        if nid in by_id:
+            raise DagError(f"duplicate node {nid}")
+        if not isinstance(node.get("depends_on"), list):
+            raise DagError(f"node {nid} has no depends_on list")
+        by_id[nid] = node
+    dependents = {nid: [] for nid in by_id}
+    indegree = {}
+    for nid, node in by_id.items():
+        deps = list(dict.fromkeys(node["depends_on"]))
+        for dep in deps:
+            if dep not in by_id:
+                raise DagError(f"missing dependency {dep} for {nid}")
+            dependents[dep].append(nid)
+        indegree[nid] = len(deps)
+    ready = [nid for nid, deg in indegree.items() if deg == 0]
+    heapq.heapify(ready)
+    order = []
+    while ready:
+        nid = heapq.heappop(ready)
+        order.append(nid)
+        for nxt in sorted(dependents[nid]):
+            indegree[nxt] -= 1
+            if indegree[nxt] == 0:
+                heapq.heappush(ready, nxt)
+    if len(order) != len(by_id):
+        raise DagError("cycle detected in milestone DAG")
+    return order, by_id
+
+
+def negative_controls(dag: dict) -> dict:
+    missing = copy.deepcopy(dag)
+    missing["nodes"] = missing["nodes"][:-1]
+    missing_rejected = False
+    missing_reason = ""
+    try:
+        validate_dag(missing)
+    except DagError as exc:
+        missing_rejected = True
+        missing_reason = str(exc)
+    cyclic = copy.deepcopy(dag)
+    cyclic["nodes"][0]["depends_on"].append(cyclic["nodes"][-1]["id"])
+    cycle_rejected = False
+    cycle_reason = ""
+    try:
+        validate_dag(cyclic)
+    except DagError as exc:
+        cycle_rejected = True
+        cycle_reason = str(exc)
+    return {
+        "missing_node": {"rejected": missing_rejected, "reason": missing_reason},
+        "cycle": {"rejected": cycle_rejected, "reason": cycle_reason},
+        "ok": missing_rejected and cycle_rejected,
+    }
+
+
+def main() -> int:
+    OUT.mkdir(parents=True, exist_ok=True)
+    MILESTONES.mkdir(parents=True, exist_ok=True)
+    started = utc_now()
+    t_all = time.time()
+    dag = json.loads(DAG_PATH.read_text(encoding="utf-8"))
+    order, by_id = validate_dag(dag)
+    negative = negative_controls(dag)
+    (OUT / "negative.json").write_text(json.dumps(negative, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    longest: dict[str, list[str]] = {}
+    for nid in order:
+        deps = list(dict.fromkeys(by_id[nid]["depends_on"]))
+        if not deps:
+            longest[nid] = [nid]
+        else:
+            prefix = max((longest[d] for d in deps), key=lambda p: (len(p), p))
+            longest[nid] = prefix + [nid]
+    chain = max(longest.values(), key=lambda p: (len(p), p))
+    env = dict(os.environ)
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    records = []
+    passed_count = 0
+    for nid in order:
+        node = by_id[nid]
+        cp = node["checkpoint"]
+        if cp["kind"] == "bootstrap":
+            cmd = [sys.executable, str(BOOTSTRAP), "--check"]
+        elif cp["kind"] == "judge":
+            cmd = [sys.executable, str(JUDGE), "--solution", str(SOLUTION), "--case", ",".join(cp["cases"])]
+        else:
+            raise DagError(f"unknown checkpoint kind {cp['kind']}")
+        started_node = utc_now()
+        t0 = time.time()
+        proc = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=180)
+        elapsed_ms = round((time.time() - t0) * 1000, 1)
+        passed = False
+        detail = {}
+        if cp["kind"] == "bootstrap":
+            for line in proc.stdout.splitlines():
+                if line.strip().startswith("{"):
+                    try:
+                        detail = json.loads(line.strip())
+                    except json.JSONDecodeError:
+                        pass
+            passed = proc.returncode == 0 and detail.get("seed_replay_equal") is True and detail.get("synthetic") is True
+        else:
+            m = re.search(r"SUMMARY cases=(\d+) passed=(\d+)/", proc.stdout)
+            if m:
+                detail = {"selected_cases": len(cp["cases"]), "summary_cases": int(m.group(1)), "summary_passed": int(m.group(2))}
+                passed = proc.returncode == 0 and int(m.group(1)) == len(cp["cases"]) and int(m.group(2)) == len(cp["cases"])
+        log_path = ROOT / cp["evidence"]
+        log_text = "\n".join([
+            f"node={nid} title={node['title']}",
+            f"command={' '.join(cmd)}",
+            f"started_utc={started_node} elapsed_ms={elapsed_ms}",
+            f"exit_code={proc.returncode} passed={str(passed).lower()}",
+            "--- stdout ---", proc.stdout.rstrip(),
+            "--- stderr ---", proc.stderr.rstrip(), ""
+        ])
+        log_path.write_text(log_text, encoding="utf-8")
+        if passed:
+            passed_count += 1
+        records.append({
+            "id": nid, "title": node["title"], "ability": node["ability"], "depends_on": node["depends_on"],
+            "checkpoint": cp, "started_utc": started_node, "elapsed_ms": elapsed_ms, "wait_ms": 0,
+            "token_count": None, "token_note": "local harness does not expose model token accounting",
+            "exit_code": proc.returncode, "passed": passed, "detail": detail,
+            "evidence": cp["evidence"], "log_sha256": hashlib.sha256(log_text.encode("utf-8")).hexdigest(),
+        })
+        print(f"{nid} {'PASS' if passed else 'FAIL'} exit={proc.returncode} elapsed_ms={elapsed_ms}")
+    node_count = len(records)
+    checks = passed_count
+    ok = node_count == EXPECTED_NODES and checks == EXPECTED_NODES and negative["ok"] and len(order) == EXPECTED_NODES
+    verdict_line = f"MAP_OK nodes={node_count} checks={checks}/{EXPECTED_NODES} cycles=0"
+    result = {
+        "gate": "A4", "command": "./kelp/maplan", "schema": dag.get("schema"),
+        "started_utc": started, "finished_utc": utc_now(), "duration_ms": round((time.time() - t_all) * 1000, 1),
+        "node_count": node_count,
+        "edge_count": sum(len(list(dict.fromkeys(n["depends_on"]))) for n in dag["nodes"]),
+        "cycles": 0, "topological_order": order, "longest_chain": chain, "longest_chain_length": len(chain),
+        "negative_controls": negative, "checks_passed": checks, "checks_total": EXPECTED_NODES,
+        "nodes": records, "verdict": verdict_line, "ok": ok,
+    }
+    (OUT / "plan.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(verdict_line)
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

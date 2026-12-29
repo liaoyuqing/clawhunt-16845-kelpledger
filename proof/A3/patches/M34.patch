@@ -1,0 +1,11 @@
+--- a/kelpl/migration.py
++++ b/kelpl/migration.py
+@@ -137,7 +137,7 @@
+             "expected_revenue_credit": expected_rev,
+             "status": "match" if ok else "mismatch",
+         })
+-    approved = mismatch_count == 0 and len(deduped["conflicts"]) == 0
++    approved = mismatch_count == 0
+     return {
+         "loaded": {k: loaded[k] for k in sorted(loaded)},
+         "quarantined": quarantined,

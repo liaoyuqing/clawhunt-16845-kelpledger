@@ -1,0 +1,11 @@
+--- a/kelpl/earnd.py
++++ b/kelpl/earnd.py
+@@ -138,7 +138,7 @@
+     for label, value in (("begin", begin), ("billed", billed), ("recognized", recognized), ("fx_adjustment", fx_adjustment)):
+         _require_int(value, label)
+     end = begin + billed - recognized + fx_adjustment
+-    if end < 0:
++    if end < -1:
+         raise KelpError("E_NEGATIVE_DEFERRED", "deferred revenue cannot be negative", 422)
+     return {
+         "begin": begin,

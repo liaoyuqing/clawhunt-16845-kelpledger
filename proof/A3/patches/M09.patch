@@ -1,0 +1,11 @@
+--- a/kelpl/billing.py
++++ b/kelpl/billing.py
+@@ -44,7 +44,7 @@
+     cur = date(start.year, start.month, 1)
+     while cur <= end:
+         nxt = date(cur.year + (1 if cur.month == 12 else 0), 1 if cur.month == 12 else cur.month + 1, 1)
+-        seg_end = min(end, nxt - timedelta(days=1))
++        seg_end = min(end, nxt)
+         seg_start = max(start, cur)
+         result.append((f"{cur.year:04d}-{cur.month:02d}", (seg_end - seg_start).days + 1))
+         cur = nxt

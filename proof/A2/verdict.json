@@ -1,0 +1,31 @@
+{
+  "gate": "A2",
+  "command": "./harbor/trialbyfire",
+  "started_utc": "2026-12-29T12:02:05Z",
+  "finished_utc": "2026-12-29T12:02:18Z",
+  "cases": 10,
+  "oracle": {
+    "cases_passed": 10,
+    "cases_total": 10,
+    "tests_passed": 50,
+    "tests_total": 50,
+    "exit_code": 0,
+    "elapsed_ms": 7178.7
+  },
+  "empty": {
+    "cases_passed": 0,
+    "cases_total": 10,
+    "tests_passed": 0,
+    "tests_total": 50,
+    "exit_code": 1,
+    "elapsed_ms": 5299.6
+  },
+  "verdict": "LEDGER_OK cases=10 oracle=10/10 empty=0/10",
+  "ok": true,
+  "logs": [
+    "proof/A2/oracle.log",
+    "proof/A2/empty.log",
+    "proof/A2/oracle.json",
+    "proof/A2/empty.json"
+  ]
+}

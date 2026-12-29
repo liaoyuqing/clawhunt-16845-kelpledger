@@ -1,0 +1,30 @@
+MUTATION M10 domain=billing file=billing.py
+note=daily amount loses one day per month segment
+find_occurrences=1
+status=killed exit_code=1 first_failed=case_03_billing elapsed_ms=5330.6
+--- judge stdout ---
+CASE case_01_auth PASS tests=5 failures=0 errors=0
+CASE case_02_contracts PASS tests=5 failures=0 errors=0
+CASE case_03_billing FAIL tests=5 failures=2 errors=0
+  
+  -  {'amount': 100, 'days': 2, 'period': '2024-03'}]
+  ?             ^
+  
+  +  {'amount': 200, 'days': 2, 'period': '2024-03'}]
+  ?             ^
+CASE case_04_recognition PASS tests=5 failures=0 errors=0
+CASE case_05_deferred FAIL tests=4 failures=1 errors=0
+  
+  - (3000, 1000, 2000)
+  ?   ^           ^
+  
+  + (3100, 1000, 2100)
+  ?   ^           ^
+CASE case_06_variable PASS tests=5 failures=0 errors=0
+CASE case_07_intercompany PASS tests=5 failures=0 errors=0
+CASE case_08_close PASS tests=5 failures=0 errors=0
+CASE case_09_outbox PASS tests=5 failures=0 errors=0
+CASE case_10_migration PASS tests=6 failures=0 errors=0
+SUMMARY cases=10 passed=8/10 tests=47/50
+--- judge stderr (tail) ---
+

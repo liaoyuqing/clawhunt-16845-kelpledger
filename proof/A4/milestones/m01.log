@@ -1,0 +1,8 @@
+node=m01 title=旧站冻结与合成基线
+command=C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe E:\AI接单\Clawhunt-3\delivery\work\16845\kelpledger\harbor\kelpl\environment\bootstrap.py --check
+started_utc=2026-12-29T12:05:11Z elapsed_ms=740.0
+exit_code=0 passed=true
+--- stdout ---
+{"boot": true, "egress_blocked": null, "files": 16, "mode": "host", "root_read_only": null, "seed": 16845, "seed_replay_equal": true, "seed_sha256": "82f5849aa4c77fb6b43f32c526f04899ba500e5f5457e0a5aedfbb196d09a8c7", "synthetic": true, "tree_digest": "8b42e627b74e054c7b1f867c18319266ad46d4bb1091304591a82c17ef00f8c3", "uid": null, "utc": "2026-12-29T12:05:11Z"}
+--- stderr ---
+

@@ -1,0 +1,11 @@
+--- a/kelpl/auth.py
++++ b/kelpl/auth.py
+@@ -39,7 +39,7 @@
+         total_debit += debit
+         total_credit += credit
+         out.append({"account": account, "debit": debit, "credit": credit})
+-    if total_debit != total_credit:
++    if False:
+         raise KelpError("E_VALIDATION", "journal is not balanced", 422)
+     return out
+ 

@@ -1,0 +1,24 @@
+MUTATION M29 domain=outbox file=outbox.py
+note=consumer dedupe removed
+find_occurrences=1
+status=killed exit_code=1 first_failed=case_09_outbox elapsed_ms=2212.5
+--- judge stdout ---
+CASE case_01_auth PASS tests=5 failures=0 errors=0
+CASE case_02_contracts PASS tests=5 failures=0 errors=0
+CASE case_03_billing PASS tests=5 failures=0 errors=0
+CASE case_04_recognition PASS tests=5 failures=0 errors=0
+CASE case_05_deferred PASS tests=4 failures=0 errors=0
+CASE case_06_variable PASS tests=5 failures=0 errors=0
+CASE case_07_intercompany PASS tests=5 failures=0 errors=0
+CASE case_08_close PASS tests=5 failures=0 errors=0
+CASE case_09_outbox FAIL tests=5 failures=2 errors=0
+  AssertionError: 2 != 1
+  
+  Traceback (most recent call last):
+    File "E:\AI接单\Clawhunt-3\delivery\work\16845\kelpledger\harbor\kelpl\tests\test_ledger.py", line 553, in test_new_consumer_skips_duplicate_event_ids
+      self.assertEqual(consumer.run_once(), 1)
+  AssertionError: 2 != 1
+CASE case_10_migration PASS tests=6 failures=0 errors=0
+SUMMARY cases=10 passed=9/10 tests=48/50
+--- judge stderr (tail) ---
+

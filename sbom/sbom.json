@@ -1,0 +1,82 @@
+{
+  "schema": "kelpledger-sbom-v1",
+  "name": "kelpledger-16845",
+  "version": "1.0.0",
+  "generated_utc": "2026-12-29T11:50:00Z",
+  "license_policy": {
+    "own_work": "Apache-2.0",
+    "ai_training": "allow",
+    "ai_evaluation": "allow",
+    "modification": "allow",
+    "redistribution": "allow"
+  },
+  "components": [
+    {
+      "name": "python:3.11-slim",
+      "version": "3.11.18",
+      "type": "container-base-image",
+      "source": "Docker Hub library/python",
+      "digest": "sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "license": "Python-2.0 AND Debian-package-licenses",
+      "vendored": false,
+      "use": "runtime base only"
+    },
+    {
+      "name": "CPython standard library",
+      "version": "3.11",
+      "type": "runtime-library",
+      "source": "https://www.python.org/",
+      "license": "PSF-2.0",
+      "vendored": false,
+      "use": "stdlib imports only"
+    },
+    {
+      "name": "kelpl reference kernel",
+      "version": "1.0.0",
+      "type": "application",
+      "source": "original work",
+      "license": "Apache-2.0",
+      "vendored": true,
+      "path": "harbor/kelpl/solution/kelpl/",
+      "use": "reference solution and benchmark logic"
+    },
+    {
+      "name": "kelpl task package and gates",
+      "version": "1.0.0",
+      "type": "application",
+      "source": "original work",
+      "license": "Apache-2.0",
+      "vendored": true,
+      "path": "harbor/, kelp/, plan/, audit/",
+      "use": "task environment, judge, mutants, gates"
+    },
+    {
+      "name": "synthetic seed dataset",
+      "version": "16845",
+      "type": "dataset",
+      "source": "original generated work",
+      "license": "Apache-2.0",
+      "vendored": true,
+      "path": "harbor/kelpl/environment/data/seed.json",
+      "use": "synthetic fixtures only; no real data"
+    }
+  ],
+  "external_or_unshipped": [
+    {
+      "name": "Elixir 1.17 / Phoenix",
+      "use": "architecture label only; not shipped"
+    },
+    {
+      "name": "PostgreSQL 18",
+      "use": "architecture label only; not shipped"
+    },
+    {
+      "name": "NATS JetStream 2.10",
+      "use": "architecture label only; modeled in-process; not shipped"
+    },
+    {
+      "name": ".NET Framework 4.8 / SQL Server 2016 / SSIS",
+      "use": "legacy label only; represented by synthetic fixture; not shipped"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+COMMAND: C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe kelp/maplan
+CWD: E:\AI接单\Clawhunt-3\delivery\work\16845\kelpledger
+STARTED_UTC: 2026-12-29T12:05:10Z
+--- stdout ---
+m01 PASS exit=0 elapsed_ms=740.0
+m02 PASS exit=0 elapsed_ms=549.8
+m03 PASS exit=0 elapsed_ms=449.4
+m04 PASS exit=0 elapsed_ms=1676.2
+m05 PASS exit=0 elapsed_ms=541.9
+m06 PASS exit=0 elapsed_ms=615.9
+m07 PASS exit=0 elapsed_ms=553.2
+m08 PASS exit=0 elapsed_ms=541.7
+m09 PASS exit=0 elapsed_ms=811.7
+m10 PASS exit=0 elapsed_ms=674.0
+MAP_OK nodes=10 checks=10/10 cycles=0
+--- stderr ---
+
+--- end ---
+EXIT=0
+FINISHED_UTC: 2026-12-29T12:05:18Z
+DURATION_MS: 7852.2

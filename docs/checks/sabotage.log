@@ -1,0 +1,45 @@
+COMMAND: C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe harbor/sabotage
+CWD: E:\AI接单\Clawhunt-3\delivery\work\16845\kelpledger
+STARTED_UTC: 2026-12-29T12:02:18Z
+--- stdout ---
+M01 auth          killed exit=1 first_failed=case_01_auth
+M02 auth          killed exit=1 first_failed=case_01_auth
+M03 auth          killed exit=1 first_failed=case_01_auth
+M04 auth          killed exit=1 first_failed=case_01_auth
+M05 contract      killed exit=1 first_failed=case_02_contracts
+M06 contract      killed exit=1 first_failed=case_02_contracts
+M07 contract      killed exit=1 first_failed=case_02_contracts
+M08 contract      killed exit=1 first_failed=case_02_contracts
+M09 billing       killed exit=1 first_failed=case_03_billing
+M10 billing       killed exit=1 first_failed=case_03_billing
+M11 billing       killed exit=1 first_failed=case_03_billing
+M12 billing       killed exit=1 first_failed=case_03_billing
+M13 recognition   killed exit=1 first_failed=case_04_recognition
+M14 recognition   killed exit=1 first_failed=case_04_recognition
+M15 recognition   killed exit=1 first_failed=case_04_recognition
+M16 recognition   killed exit=1 first_failed=case_04_recognition
+M17 deferred      killed exit=1 first_failed=case_05_deferred
+M18 deferred      killed exit=1 first_failed=case_05_deferred
+M19 variable      killed exit=1 first_failed=case_06_variable
+M20 variable      killed exit=1 first_failed=case_06_variable
+M21 variable      killed exit=1 first_failed=case_06_variable
+M22 intercompany  killed exit=1 first_failed=case_07_intercompany
+M23 intercompany  killed exit=1 first_failed=case_07_intercompany
+M24 intercompany  killed exit=1 first_failed=case_07_intercompany
+M25 intercompany  killed exit=1 first_failed=case_07_intercompany
+M26 close         killed exit=1 first_failed=case_08_close
+M27 close         killed exit=1 first_failed=case_08_close
+M28 close         killed exit=1 first_failed=case_08_close
+M29 outbox        killed exit=1 first_failed=case_09_outbox
+M30 outbox        killed exit=1 first_failed=case_09_outbox
+M31 migration     killed exit=1 first_failed=case_10_migration
+M32 migration     killed exit=1 first_failed=case_10_migration
+M33 migration     killed exit=1 first_failed=case_10_migration
+M34 migration     killed exit=1 first_failed=case_10_migration
+SABOTAGE valid=34 killed=34 alive=0 hang=0
+--- stderr ---
+
+--- end ---
+EXIT=0
+FINISHED_UTC: 2026-12-29T12:05:10Z
+DURATION_MS: 172591.7

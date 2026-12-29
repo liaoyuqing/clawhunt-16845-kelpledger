@@ -1,0 +1,11 @@
+--- a/kelpl/billing.py
++++ b/kelpl/billing.py
+@@ -123,7 +123,7 @@
+         floors = [amount * ln["amount"] // original["total"] for ln in original["lines"]]
+         residual = amount - sum(floors)
+         if residual:
+-            idx = max(range(len(floors)), key=lambda i: (floors[i], -i))
++            idx = 0
+             floors[idx] += residual
+         lines = [{"period": ln["period"], "amount": floors[i]} for i, ln in enumerate(original["lines"])]
+         credit = {

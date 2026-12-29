@@ -1,0 +1,11 @@
+--- a/kelpl/migration.py
++++ b/kelpl/migration.py
+@@ -21,7 +21,7 @@
+         return raw
+     if not isinstance(raw, str):
+         raise KelpError("E_VALIDATION", "amount must be text or integer", 422)
+-    text = re.sub(r"[\s\u00a0]", "", raw).replace(",", "")
++    text = re.sub(r"[\s\u00a0]", "", raw)
+     if not text:
+         raise KelpError("E_VALIDATION", "amount is empty", 422)
+     try:

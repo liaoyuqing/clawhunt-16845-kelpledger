@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 KelpLedger benchmark contributors
+"""Mutation gate: apply each single-point mutation to a fresh solution copy and run the judge."""
+import difflib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SOLUTION = ROOT / "harbor" / "kelpl" / "solution"
+JUDGE = ROOT / "harbor" / "kelpl" / "tests" / "judge_runner.py"
+OUT = ROOT / "proof" / "A3"
+PATCH_DIR = OUT / "patches"
+LOG_DIR = OUT / "logs"
+sys.path.insert(0, str(ROOT / "harbor" / "kelpl" / "tests"))
+from mutations import MUTATIONS  # noqa: E402
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def main() -> int:
+    PATCH_DIR.mkdir(parents=True, exist_ok=True)
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    started = utc_now()
+    t0 = time.time()
+    rows = []
+    details = []
+    env = dict(os.environ)
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    for m in MUTATIONS:
+        mid = m["id"]
+        src = SOLUTION / "kelpl" / m["file"]
+        original = src.read_text(encoding="utf-8")
+        occurrences = original.count(m["find"])
+        log_lines = [f"MUTATION {mid} domain={m['domain']} file={m['file']}", f"note={m['note']}", f"find_occurrences={occurrences}"]
+        if occurrences != 1:
+            status = "invalid"
+            exit_code = None
+            first_failed = ""
+            log_lines.append("RESULT invalid (find string must occur exactly once)")
+            (LOG_DIR / f"{mid}.log").write_text("\n".join(log_lines) + "\n", encoding="utf-8")
+            rows.append([mid, m["domain"], m["file"], occurrences, status, "", "", m["note"]])
+            details.append({"id": mid, "domain": m["domain"], "status": status, "occurrences": occurrences})
+            print(f"{mid} {m['domain']:<13} invalid occurrences={occurrences}")
+            continue
+        mutated = original.replace(m["find"], m["replace"], 1)
+        diff = "".join(difflib.unified_diff(original.splitlines(True), mutated.splitlines(True), fromfile=f"a/kelpl/{m['file']}", tofile=f"b/kelpl/{m['file']}"))
+        (PATCH_DIR / f"{mid}.patch").write_text(diff, encoding="utf-8")
+        tmp = Path(tempfile.mkdtemp(prefix=f"kelpl-{mid.lower()}-"))
+        try:
+            sol_copy = tmp / "solution"
+            shutil.copytree(SOLUTION, sol_copy, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+            (sol_copy / "kelpl" / m["file"]).write_text(mutated, encoding="utf-8")
+            m0 = time.time()
+            try:
+                proc = subprocess.run([sys.executable, str(JUDGE), "--solution", str(sol_copy)], capture_output=True, text=True, timeout=90, env=env)
+                stdout, stderr, code = proc.stdout, proc.stderr, proc.returncode
+                status = "killed" if code != 0 else "alive"
+                exit_code = code
+            except subprocess.TimeoutExpired as exc:
+                stdout = (exc.stdout or "") if isinstance(exc.stdout, str) else ""
+                stderr = (exc.stderr or "") if isinstance(exc.stderr, str) else ""
+                status = "hang"
+                exit_code = None
+            first_failed = ""
+            for line in stdout.splitlines():
+                if line.startswith("CASE ") and " FAIL " in line:
+                    first_failed = line.split()[1]
+                    break
+            elapsed_ms = round((time.time() - m0) * 1000, 1)
+            log_lines.extend([f"status={status} exit_code={exit_code} first_failed={first_failed} elapsed_ms={elapsed_ms}", "--- judge stdout ---", stdout.rstrip(), "--- judge stderr (tail) ---", stderr.rstrip(), ""])
+            (LOG_DIR / f"{mid}.log").write_text("\n".join(log_lines), encoding="utf-8")
+            rows.append([mid, m["domain"], m["file"], occurrences, status, exit_code if exit_code is not None else "", first_failed, m["note"]])
+            details.append({"id": mid, "domain": m["domain"], "file": m["file"], "status": status, "exit_code": exit_code, "first_failed_case": first_failed, "elapsed_ms": elapsed_ms})
+            print(f"{mid} {m['domain']:<13} {status:<6} exit={exit_code} first_failed={first_failed}")
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    header = ["id", "domain", "file", "occurrences", "status", "exit_code", "first_failed_case", "note"]
+    tsv = ["\t".join(header)] + ["\t".join(str(c) for c in row) for row in rows]
+    (OUT / "kills.tsv").write_text("\n".join(tsv) + "\n", encoding="utf-8")
+    valid = sum(1 for r in rows if r[3] == 1)
+    killed = sum(1 for r in rows if r[4] == "killed")
+    alive = sum(1 for r in rows if r[4] == "alive")
+    hang = sum(1 for r in rows if r[4] == "hang")
+    invalid = sum(1 for r in rows if r[4] == "invalid")
+    summary = {
+        "total_defined": len(MUTATIONS),
+        "valid": valid,
+        "killed": killed,
+        "alive": alive,
+        "hang": hang,
+        "invalid": invalid,
+        "started_utc": started,
+        "finished_utc": utc_now(),
+        "duration_ms": round((time.time() - t0) * 1000, 1),
+        "mutants": details,
+    }
+    (OUT / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    line = f"SABOTAGE valid={valid} killed={killed} alive={alive} hang={hang}"
+    (OUT / "mutate.log").write_text(f"started_utc={started}\nfinished_utc={summary['finished_utc']}\n" + line + "\n", encoding="utf-8")
+    print(line)
+    ok = len(MUTATIONS) == 34 and valid == 34 and killed == 34 and alive == 0 and hang == 0
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

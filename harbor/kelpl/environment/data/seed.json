@@ -1,0 +1,383 @@
+{
+  "contracts": [
+    {
+      "contract_id": "KELP-C-001",
+      "currency": "USD",
+      "customer_id": "CUST-SYN-001",
+      "effective_date": "2024-01-01",
+      "entity_id": "E1",
+      "obligations": [
+        {
+          "method": "point",
+          "obligation_id": "O1",
+          "ssp": 300000
+        },
+        {
+          "method": "progress",
+          "obligation_id": "O2",
+          "ssp": 700000
+        }
+      ],
+      "transaction_price": 1200000
+    },
+    {
+      "contract_id": "KELP-C-002",
+      "currency": "USD",
+      "customer_id": "CUST-SYN-002",
+      "effective_date": "2024-01-01",
+      "entity_id": "E1",
+      "obligations": [
+        {
+          "method": "progress",
+          "obligation_id": "O1",
+          "ssp": 200000
+        },
+        {
+          "method": "progress",
+          "obligation_id": "O2",
+          "ssp": 200000
+        },
+        {
+          "method": "point",
+          "obligation_id": "O3",
+          "ssp": 400000
+        }
+      ],
+      "transaction_price": 960000
+    },
+    {
+      "contract_id": "KELP-C-003",
+      "currency": "EUR",
+      "customer_id": "CUST-SYN-003",
+      "effective_date": "2024-01-01",
+      "entity_id": "E2",
+      "obligations": [
+        {
+          "method": "progress",
+          "obligation_id": "O1",
+          "ssp": 240000
+        },
+        {
+          "method": "progress",
+          "obligation_id": "O2",
+          "ssp": 240000
+        }
+      ],
+      "transaction_price": 480000
+    },
+    {
+      "contract_id": "KELP-C-004",
+      "currency": "USD",
+      "customer_id": "CUST-SYN-004",
+      "effective_date": "2024-02-01",
+      "entity_id": "E1",
+      "obligations": [
+        {
+          "method": "point",
+          "obligation_id": "O1",
+          "ssp": 180000
+        },
+        {
+          "method": "progress",
+          "obligation_id": "O2",
+          "ssp": 270000
+        },
+        {
+          "method": "progress",
+          "obligation_id": "O3",
+          "ssp": 270000
+        }
+      ],
+      "transaction_price": 720000
+    }
+  ],
+  "entities": [
+    {
+      "currency": "USD",
+      "entity_id": "E1",
+      "legal_name": "Kelp Alpha Synthetic Ltd (fictional)",
+      "reporting_currency": "USD"
+    },
+    {
+      "currency": "EUR",
+      "entity_id": "E2",
+      "legal_name": "Kelp Beta Synthetic GmbH (fictional)",
+      "reporting_currency": "EUR"
+    },
+    {
+      "currency": "USD",
+      "entity_id": "E3",
+      "legal_name": "Kelp Gamma Synthetic Inc (fictional)",
+      "reporting_currency": "USD"
+    }
+  ],
+  "fx_rates": {
+    "EUR_EUR": 1000000,
+    "EUR_USD": 1085000,
+    "GBP_USD": 1272500
+  },
+  "invoices": [
+    {
+      "bill_id": "INV-1001",
+      "contract_id": "KELP-C-001",
+      "currency": "USD",
+      "daily_rate": 2500,
+      "entity_id": "E1",
+      "issued_on": "2024-01-15",
+      "service_end": "2024-03-14",
+      "service_start": "2024-01-15"
+    },
+    {
+      "bill_id": "INV-1002",
+      "contract_id": "KELP-C-002",
+      "currency": "USD",
+      "daily_rate": 2000,
+      "entity_id": "E1",
+      "issued_on": "2024-01-01",
+      "service_end": "2024-01-31",
+      "service_start": "2024-01-01"
+    },
+    {
+      "bill_id": "INV-1003",
+      "contract_id": "KELP-C-003",
+      "currency": "EUR",
+      "daily_rate": 2200,
+      "entity_id": "E2",
+      "issued_on": "2024-01-20",
+      "service_end": "2024-02-19",
+      "service_start": "2024-01-20"
+    },
+    {
+      "bill_id": "INV-1004",
+      "contract_id": "KELP-C-004",
+      "currency": "USD",
+      "daily_rate": 1600,
+      "entity_id": "E1",
+      "issued_on": "2024-02-01",
+      "service_end": "2024-02-29",
+      "service_start": "2024-02-01"
+    },
+    {
+      "bill_id": "INV-1005",
+      "contract_id": "KELP-C-001",
+      "currency": "USD",
+      "daily_rate": 2500,
+      "entity_id": "E1",
+      "issued_on": "2024-02-01",
+      "service_end": "2024-02-29",
+      "service_start": "2024-02-01"
+    },
+    {
+      "bill_id": "INV-1006",
+      "contract_id": "KELP-C-002",
+      "currency": "USD",
+      "daily_rate": 2000,
+      "entity_id": "E1",
+      "issued_on": "2024-02-01",
+      "service_end": "2024-02-29",
+      "service_start": "2024-02-01"
+    }
+  ],
+  "legacy_export": {
+    "bills": [
+      {
+        "amount_nvarchar": "1,234.50",
+        "batch": "BATCH-001",
+        "bill_id": "SQL-1001",
+        "contract_id": "KELP-C-001",
+        "currency": "USD",
+        "entity": " E1 ",
+        "period": "2024-01",
+        "status": "posted"
+      },
+      {
+        "amount_nvarchar": "900.50",
+        "batch": "BATCH-001",
+        "bill_id": "SQL-1002",
+        "contract_id": "KELP-C-001",
+        "currency": "USD",
+        "entity": "E1",
+        "period": "2024-01",
+        "status": "posted"
+      },
+      {
+        "amount_nvarchar": "250.00",
+        "batch": "BATCH-001",
+        "bill_id": "SQL-1003",
+        "contract_id": "KELP-C-002",
+        "currency": "USD",
+        "entity": "E1",
+        "period": "2024-01",
+        "status": "posted"
+      },
+      {
+        "amount_nvarchar": "1234.5",
+        "batch": "BATCH-001",
+        "bill_id": "SQL-1001",
+        "contract_id": "KELP-C-001",
+        "currency": "USD",
+        "entity": "E1",
+        "period": "2024-01",
+        "status": "posted"
+      },
+      {
+        "amount_nvarchar": "300.00",
+        "batch": "BATCH-INFLIGHT",
+        "bill_id": "SQL-1004",
+        "contract_id": "KELP-C-002",
+        "currency": "USD",
+        "entity": "E1",
+        "period": "2024-01",
+        "status": "posted"
+      },
+      {
+        "amount_nvarchar": "100.00",
+        "batch": "BATCH-001",
+        "bill_id": "SQL-1005",
+        "contract_id": "KELP-C-002",
+        "currency": "USD",
+        "entity": "E1",
+        "period": "2024-01",
+        "status": "pending"
+      },
+      {
+        "amount_nvarchar": "300.00",
+        "batch": "BATCH-001",
+        "bill_id": "SQL-1006",
+        "contract_id": "KELP-C-001",
+        "currency": "USD",
+        "entity": "E1",
+        "period": "2024-02",
+        "status": "posted"
+      },
+      {
+        "amount_nvarchar": "1,000.00",
+        "batch": "BATCH-001",
+        "bill_id": "SQL-2001",
+        "contract_id": "KELP-C-003",
+        "currency": "EUR",
+        "entity": "E2",
+        "period": "2024-01",
+        "status": "posted"
+      }
+    ],
+    "inflight_batches": [
+      "BATCH-INFLIGHT"
+    ],
+    "source": "synthetic SQL Server 2016 / SSIS nightly export (fictional)",
+    "trial_balances": {
+      "E1|2024-01": {
+        "receivable_debit": 238500,
+        "revenue_credit": 238500
+      },
+      "E1|2024-02": {
+        "receivable_debit": 30000,
+        "revenue_credit": 30000
+      },
+      "E2|2024-01": {
+        "receivable_debit": 100000,
+        "revenue_credit": 100000
+      }
+    }
+  },
+  "meta": {
+    "_synthetic": true,
+    "generator": "kelpl-seedgen-v1",
+    "license": "Apache-2.0",
+    "notice": "All entities, customers, contracts, bills, rates and balances are fictional and generated.",
+    "seed": 16845
+  },
+  "principals": [
+    {
+      "actor_id": "e1-maker",
+      "entity_id": "E1",
+      "roles": [
+        "maker"
+      ]
+    },
+    {
+      "actor_id": "e1-reviewer",
+      "entity_id": "E1",
+      "roles": [
+        "reviewer"
+      ]
+    },
+    {
+      "actor_id": "e1-poster",
+      "entity_id": "E1",
+      "roles": [
+        "poster"
+      ]
+    },
+    {
+      "actor_id": "e1-closer",
+      "entity_id": "E1",
+      "roles": [
+        "closer"
+      ]
+    },
+    {
+      "actor_id": "e2-maker",
+      "entity_id": "E2",
+      "roles": [
+        "maker"
+      ]
+    },
+    {
+      "actor_id": "e2-reviewer",
+      "entity_id": "E2",
+      "roles": [
+        "reviewer"
+      ]
+    },
+    {
+      "actor_id": "e2-poster",
+      "entity_id": "E2",
+      "roles": [
+        "poster"
+      ]
+    },
+    {
+      "actor_id": "e2-closer",
+      "entity_id": "E2",
+      "roles": [
+        "closer"
+      ]
+    },
+    {
+      "actor_id": "e3-maker",
+      "entity_id": "E3",
+      "roles": [
+        "maker"
+      ]
+    },
+    {
+      "actor_id": "e3-reviewer",
+      "entity_id": "E3",
+      "roles": [
+        "reviewer"
+      ]
+    },
+    {
+      "actor_id": "e3-poster",
+      "entity_id": "E3",
+      "roles": [
+        "poster"
+      ]
+    },
+    {
+      "actor_id": "e3-closer",
+      "entity_id": "E3",
+      "roles": [
+        "closer"
+      ]
+    }
+  ],
+  "variable_ranges": {
+    "VC-SYN-001": {
+      "approved_max": 150000,
+      "approved_min": 50000,
+      "estimate": 100000
+    }
+  }
+}

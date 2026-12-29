@@ -1,0 +1,11 @@
+--- a/kelpl/closed.py
++++ b/kelpl/closed.py
+@@ -69,7 +69,7 @@
+             raise KelpError("E_RECON", f"intercompany pair {pair} does not reconcile", 409)
+         pair_list.append({"pair": pair, "total": values[0], "directions": dict(sorted(directions.items())), "matched": True})
+     eliminations = [
+-        {"entity_id": r["entity_id"], "counterparty_id": r["counterparty_id"], "account": r["account"], "amount": -r["amount"]}
++        {"entity_id": r["entity_id"], "counterparty_id": r["counterparty_id"], "account": r["account"], "amount": r["amount"]}
+         for r in ic_rows
+     ]
+     return {

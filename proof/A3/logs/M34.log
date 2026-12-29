@@ -1,0 +1,24 @@
+MUTATION M34 domain=migration file=migration.py
+note=conflicting duplicates no longer block cutover
+find_occurrences=1
+status=killed exit_code=1 first_failed=case_10_migration elapsed_ms=2712.0
+--- judge stdout ---
+CASE case_01_auth PASS tests=5 failures=0 errors=0
+CASE case_02_contracts PASS tests=5 failures=0 errors=0
+CASE case_03_billing PASS tests=5 failures=0 errors=0
+CASE case_04_recognition PASS tests=5 failures=0 errors=0
+CASE case_05_deferred PASS tests=4 failures=0 errors=0
+CASE case_06_variable PASS tests=5 failures=0 errors=0
+CASE case_07_intercompany PASS tests=5 failures=0 errors=0
+CASE case_08_close PASS tests=5 failures=0 errors=0
+CASE case_09_outbox PASS tests=5 failures=0 errors=0
+CASE case_10_migration FAIL tests=6 failures=1 errors=0
+  Traceback (most recent call last):
+    File "E:\AI接单\Clawhunt-3\delivery\work\16845\kelpledger\harbor\kelpl\tests\test_ledger.py", line 623, in test_migrate_conflict_and_mismatch_refused
+      self.assertEqual(out["cutover_state"], "refused")
+  AssertionError: 'approved' != 'refused'
+  - approved
+  + refused
+SUMMARY cases=10 passed=9/10 tests=49/50
+--- judge stderr (tail) ---
+

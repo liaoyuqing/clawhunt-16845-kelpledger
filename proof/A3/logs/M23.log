@@ -1,0 +1,24 @@
+MUTATION M23 domain=intercompany file=closed.py
+note=settlement FX difference sign inverted
+find_occurrences=1
+status=killed exit_code=1 first_failed=case_07_intercompany elapsed_ms=2746.4
+--- judge stdout ---
+CASE case_01_auth PASS tests=5 failures=0 errors=0
+CASE case_02_contracts PASS tests=5 failures=0 errors=0
+CASE case_03_billing PASS tests=5 failures=0 errors=0
+CASE case_04_recognition PASS tests=5 failures=0 errors=0
+CASE case_05_deferred PASS tests=4 failures=0 errors=0
+CASE case_06_variable PASS tests=5 failures=0 errors=0
+CASE case_07_intercompany FAIL tests=5 failures=1 errors=0
+  
+  - (108500, -1500, 'loss')
+  ?          -       ^^^^
+  
+  + (108500, 1500, 'gain')
+  ?                 ^^^^
+CASE case_08_close PASS tests=5 failures=0 errors=0
+CASE case_09_outbox PASS tests=5 failures=0 errors=0
+CASE case_10_migration PASS tests=6 failures=0 errors=0
+SUMMARY cases=10 passed=9/10 tests=49/50
+--- judge stderr (tail) ---
+

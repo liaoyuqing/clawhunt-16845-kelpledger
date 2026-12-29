@@ -1,0 +1,24 @@
+MUTATION M05 domain=contract file=contractd.py
+note=version effective date ignored
+find_occurrences=1
+status=killed exit_code=1 first_failed=case_02_contracts elapsed_ms=6983.8
+--- judge stdout ---
+CASE case_01_auth PASS tests=5 failures=0 errors=0
+CASE case_02_contracts FAIL tests=5 failures=2 errors=0
+  Traceback (most recent call last):
+    File "E:\AI接单\Clawhunt-3\delivery\work\16845\kelpledger\harbor\kelpl\tests\test_ledger.py", line 119, in test_effective_dates_and_missing_contracts
+      self.assert_code("E_NOT_FOUND", cs.version_at, "E1", "C1", "2024-01-31")
+    File "E:\AI接单\Clawhunt-3\delivery\work\16845\kelpledger\harbor\kelpl\tests\test_ledger.py", line 19, in assert_code
+      with self.assertRaises(KelpError) as ctx:
+  AssertionError: KelpError not raised
+CASE case_03_billing PASS tests=5 failures=0 errors=0
+CASE case_04_recognition PASS tests=5 failures=0 errors=0
+CASE case_05_deferred PASS tests=4 failures=0 errors=0
+CASE case_06_variable PASS tests=5 failures=0 errors=0
+CASE case_07_intercompany PASS tests=5 failures=0 errors=0
+CASE case_08_close PASS tests=5 failures=0 errors=0
+CASE case_09_outbox PASS tests=5 failures=0 errors=0
+CASE case_10_migration PASS tests=6 failures=0 errors=0
+SUMMARY cases=10 passed=9/10 tests=48/50
+--- judge stderr (tail) ---
+

@@ -1,0 +1,11 @@
+--- a/kelpl/closed.py
++++ b/kelpl/closed.py
+@@ -101,7 +101,7 @@
+ 
+     def assert_open(self, entity_id: str, period: str) -> None:
+         validate_period(period)
+-        if self.is_locked(entity_id, period):
++        if False:
+             raise KelpError("E_LOCKED", "period is locked", 423)
+ 
+     def post_adjustment(self, actor, entity_id: str, locked_period: str, open_period: str, lines: list[dict], memo: str = "", reverses: str | None = None) -> dict:

@@ -1,0 +1,18 @@
+{
+  "files": [
+    {
+      "path": "proof/A5/trial.jsonl",
+      "sha256": "e33548770459091459315f14df30527387a524541f6ee0422943097317a8afba",
+      "bytes": 1342
+    },
+    {
+      "path": "proof/A5/probes.jsonl",
+      "sha256": "537279885da370a38c8e8c1975ec30b640d44a2af276a09071bac2a85a74a322",
+      "bytes": 3638
+    }
+  ],
+  "combined_sha256": "3ce2dda126bbd4db4b70fdd5f3e5ff0f4244c793d29ed7882a65f59bb272bc81",
+  "sealed": 1,
+  "sealed_utc": "2026-12-29T12:05:42Z",
+  "algorithm": "sha256 over sorted file entries and per-line hash chains"
+}

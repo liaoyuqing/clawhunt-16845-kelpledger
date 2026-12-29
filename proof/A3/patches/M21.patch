@@ -1,0 +1,11 @@
+--- a/kelpl/earnd.py
++++ b/kelpl/earnd.py
+@@ -187,7 +187,7 @@
+             catch_up = delta
+         else:
+             q, r = divmod(delta, remaining_periods)
+-            schedule = [q] * (remaining_periods - 1) + [q + r]
++            schedule = [q] * remaining_periods
+             catch_up = 0
+         return {
+             "mode": basis,

@@ -1,0 +1,11 @@
+--- a/kelpl/earnd.py
++++ b/kelpl/earnd.py
+@@ -169,7 +169,7 @@
+         if bounds is None:
+             raise KelpError("E_NOT_FOUND", "arrangement not found", 404)
+         _require_int(estimate, "estimate")
+-        if estimate < bounds[0] or estimate > bounds[1]:
++        if estimate < bounds[0]:
+             raise KelpError("E_LIMIT", "estimate outside the approved range", 422)
+         return estimate
+ 

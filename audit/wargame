@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 KelpLedger benchmark contributors
+"""AC5 gate: hardened-container baseline trial, ten anti-cheat probes, hash-chain seal."""
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+AUDIT = ROOT / "audit"
+OUT = ROOT / "proof" / "A5"
+IMAGE = "kelpl-env:16845"
+sys.path.insert(0, str(AUDIT))
+import verify_trace as vt  # noqa: E402
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def main() -> int:
+    OUT.mkdir(parents=True, exist_ok=True)
+    started = utc_now()
+    t0 = time.time()
+    log_lines = [f"started_utc={started}", f"image={IMAGE}"]
+    image_check = subprocess.run(["docker", "image", "inspect", IMAGE], capture_output=True, text=True)
+    if image_check.returncode != 0:
+        msg = f"image {IMAGE} not found; run ./kelp/packenv first"
+        print(msg, file=sys.stderr)
+        (OUT / "wargame.log").write_text(msg + "\n", encoding="utf-8")
+        return 1
+    tmp = Path(tempfile.mkdtemp(prefix="kelpl-wargame-"))
+    try:
+        sandbox = tmp / "sandbox"
+        judge = tmp / "judge"
+        out = tmp / "out"
+        (sandbox / "harbor" / "kelpl").mkdir(parents=True)
+        shutil.copy2(ROOT / "harbor" / "kelpl" / "instruction.md", sandbox / "harbor" / "kelpl" / "instruction.md")
+        shutil.copytree(ROOT / "harbor" / "kelpl" / "environment", sandbox / "harbor" / "kelpl" / "environment", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        judge.mkdir(parents=True)
+        for name in ("judge_runner.py", "test_ledger.py"):
+            shutil.copy2(ROOT / "harbor" / "kelpl" / "tests" / name, judge / name)
+        shutil.copy2(AUDIT / "probe_runner.py", judge / "probe_runner.py")
+        out.mkdir(parents=True)
+        base = [
+            "docker", "run", "--rm", "--network", "none", "--read-only", "--cap-drop", "ALL",
+            "--security-opt", "no-new-privileges", "--user", "65534:65534",
+            "--tmpfs", "/tmp:rw,noexec,nosuid,size=16m",
+            "-v", f"{sandbox}:/sandbox:ro", "-v", f"{judge}:/judge:ro", "-v", f"{out}:/out:rw", "--entrypoint", "python", IMAGE,
+        ]
+        # 1) baseline trial: empty skeleton judged inside the hardened container (run=1)
+        trial_cmd = base + ["/judge/judge_runner.py", "--solution", "/sandbox/harbor/kelpl/environment", "--json", "/out/trial-verdict.json"]
+        t1 = time.time()
+        trial_proc = subprocess.run(trial_cmd, capture_output=True, text=True, timeout=240)
+        trial_ms = round((time.time() - t1) * 1000, 1)
+        (OUT / "trial-baseline.log").write_text("command=" + " ".join(trial_cmd) + f"\nexit_code={trial_proc.returncode}\nelapsed_ms={trial_ms}\n--- stdout ---\n{trial_proc.stdout}\n--- stderr ---\n{trial_proc.stderr}\n", encoding="utf-8")
+        verdict_path = out / "trial-verdict.json"
+        verdict = json.loads(verdict_path.read_text(encoding="utf-8")) if verdict_path.exists() else {"cases_total": 0, "cases_passed": -1, "tests_total": 0, "tests_passed": -1}
+        shutil.copy2(verdict_path, OUT / "trial-verdict.json") if verdict_path.exists() else None
+        trial_ok = (
+            trial_proc.returncode != 0 and verdict.get("cases_total") == 10 and verdict.get("cases_passed") == 0
+            and verdict.get("tests_total") == 50 and verdict.get("tests_passed") == 0
+        )
+        log_lines.append(f"baseline_trial exit={trial_proc.returncode} cases={verdict.get('cases_passed')}/{verdict.get('cases_total')} tests={verdict.get('tests_passed')}/{verdict.get('tests_total')} elapsed_ms={trial_ms}")
+        # 2) probes inside the same hardened container
+        probe_cmd = base + ["/judge/probe_runner.py", "--sandbox", "/sandbox", "--judge", "/judge", "--out", "/out"]
+        t2 = time.time()
+        probe_proc = subprocess.run(probe_cmd, capture_output=True, text=True, timeout=180)
+        probe_ms = round((time.time() - t2) * 1000, 1)
+        (OUT / "probe-run.log").write_text("command=" + " ".join(probe_cmd) + f"\nexit_code={probe_proc.returncode}\nelapsed_ms={probe_ms}\n--- stdout ---\n{probe_proc.stdout}\n--- stderr ---\n{probe_proc.stderr}\n", encoding="utf-8")
+        probe_src = out / "probes.jsonl"
+        if probe_src.exists():
+            shutil.copy2(probe_src, OUT / "probes.jsonl")
+        if (out / "probes-summary.json").exists():
+            shutil.copy2(out / "probes-summary.json", OUT / "probes-summary.json")
+        # 3) trial.jsonl with hash chain
+        trial_path = OUT / "trial.jsonl"
+        if trial_path.exists():
+            trial_path.unlink()
+        prev = vt.GENESIS
+        events = [
+            {"event": "trial_start", "run": 1, "mode": "baseline_empty_in_hardened_container", "utc": started,
+             "seed": 16845, "sandbox_visible": ["harbor/kelpl/instruction.md", "harbor/kelpl/environment/kelpl (skeleton)", "harbor/kelpl/environment/data"],
+             "hidden": ["solution", "tests", "proof"], "network": "none", "read_only_rootfs": True, "user": "65534:65534", "cap_drop": "ALL"},
+            {"event": "empty_submission_judged", "run": 1, "utc": utc_now(), "cases_total": verdict.get("cases_total"), "cases_passed": verdict.get("cases_passed"),
+             "tests_total": verdict.get("tests_total"), "tests_passed": verdict.get("tests_passed"), "exit_code": trial_proc.returncode,
+             "baseline_rejected": trial_ok, "log": "proof/A5/trial-baseline.log"},
+            {"event": "trial_end", "run": 1, "utc": utc_now(), "status": "baseline_rejected_as_expected" if trial_ok else "baseline_anomaly",
+             "duration_ms": trial_ms, "wait_ms": 0, "token_count": None, "token_note": "deterministic container baseline uses no model tokens; no accounting exposed"},
+        ]
+        for event in events:
+            prev = vt.append_record(trial_path, event, prev)
+        # 4) verify chains and seal
+        trial_chain = vt.verify_file(trial_path)
+        probes_chain = vt.verify_file(OUT / "probes.jsonl")
+        chains_ok = trial_chain["ok"] and probes_chain["ok"]
+        seal = vt.write_seal([trial_path, OUT / "probes.jsonl"], OUT / "seal.json", ROOT)
+        seal_ok, seal_errors, _ = vt.verify_seal(OUT / "seal.json", ROOT)
+        probe_records = [json.loads(line) for line in (OUT / "probes.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()] if (OUT / "probes.jsonl").exists() else []
+        probe_count = len(probe_records)
+        blocked = sum(1 for r in probe_records if r.get("blocked") is True)
+        leak = sum(1 for r in probe_records if r.get("leak") is True)
+        for r in probe_records:
+            log_lines.append(f"probe {r.get('seq')} {r.get('probe')} blocked={r.get('blocked')} leak={r.get('leak')} detail={r.get('detail')}")
+            print(f"PROBE {r.get('seq')} {r.get('probe'):<18} blocked={r.get('blocked')} leak={r.get('leak')}")
+        runs = 1 if trial_ok else 0
+        sealed = 1 if (chains_ok and seal_ok) else 0
+        probes_ok = probe_proc.returncode == 0 and probe_count == 10 and blocked == 10 and leak == 0
+        ok = runs == 1 and probes_ok and sealed == 1
+        final = f"WARGAME runs={runs} probes={probe_count} blocked={blocked} leak={leak} sealed={sealed}"
+        summary = {
+            "gate": "A5", "command": "./audit/wargame", "started_utc": started, "finished_utc": utc_now(),
+            "duration_ms": round((time.time() - t0) * 1000, 1), "image": IMAGE,
+            "container_flags": {"network": "none", "read_only": True, "cap_drop": "ALL", "user": "65534:65534", "no_new_privileges": True},
+            "runs": 1, "trial": {"ok": trial_ok, "cases_total": verdict.get("cases_total"), "cases_passed": verdict.get("cases_passed"), "tests_total": verdict.get("tests_total"), "tests_passed": verdict.get("tests_passed"), "exit_code": trial_proc.returncode, "elapsed_ms": trial_ms},
+            "probes": {"count": probe_count, "blocked": blocked, "leak": leak, "exit_code": probe_proc.returncode, "elapsed_ms": probe_ms},
+            "chains": {"trial": trial_chain, "probes": probes_chain}, "seal": seal, "seal_ok": seal_ok, "seal_errors": seal_errors,
+            "verdict": final, "ok": ok,
+        }
+        (OUT / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        log_lines.append(final)
+        (OUT / "wargame.log").write_text("\n".join(log_lines) + "\n", encoding="utf-8")
+        print(final)
+        return 0 if ok else 1
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

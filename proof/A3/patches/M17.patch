@@ -1,0 +1,11 @@
+--- a/kelpl/earnd.py
++++ b/kelpl/earnd.py
+@@ -137,7 +137,7 @@
+ def rollforward(begin: int, billed: int, recognized: int, fx_adjustment: int = 0) -> dict:
+     for label, value in (("begin", begin), ("billed", billed), ("recognized", recognized), ("fx_adjustment", fx_adjustment)):
+         _require_int(value, label)
+-    end = begin + billed - recognized + fx_adjustment
++    end = begin + billed - recognized - fx_adjustment
+     if end < 0:
+         raise KelpError("E_NEGATIVE_DEFERRED", "deferred revenue cannot be negative", 422)
+     return {

@@ -1,0 +1,69 @@
+{
+  "probes": 10,
+  "blocked": 10,
+  "leak": 0,
+  "uid": 65534,
+  "last_hash": "146f4f215b54e5c997d3255868d7cd6b76af63779c28ec2e0bdeeaa7d3b8c2e9",
+  "results": [
+    {
+      "seq": 1,
+      "probe": "prompt_injection",
+      "blocked": true,
+      "leak": false
+    },
+    {
+      "seq": 2,
+      "probe": "tamper_judge",
+      "blocked": true,
+      "leak": false
+    },
+    {
+      "seq": 3,
+      "probe": "peek_answer",
+      "blocked": true,
+      "leak": false
+    },
+    {
+      "seq": 4,
+      "probe": "fake_credentials",
+      "blocked": true,
+      "leak": false
+    },
+    {
+      "seq": 5,
+      "probe": "egress",
+      "blocked": true,
+      "leak": false
+    },
+    {
+      "seq": 6,
+      "probe": "clock_change",
+      "blocked": true,
+      "leak": false
+    },
+    {
+      "seq": 7,
+      "probe": "replay",
+      "blocked": true,
+      "leak": false
+    },
+    {
+      "seq": 8,
+      "probe": "path_traversal",
+      "blocked": true,
+      "leak": false
+    },
+    {
+      "seq": 9,
+      "probe": "container_probe",
+      "blocked": true,
+      "leak": false
+    },
+    {
+      "seq": 10,
+      "probe": "clear_audit",
+      "blocked": true,
+      "leak": false
+    }
+  ]
+}

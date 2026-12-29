@@ -1,0 +1,349 @@
+{
+  "cases_total": 10,
+  "cases_passed": 0,
+  "tests_total": 50,
+  "tests_passed": 0,
+  "all_passed": false,
+  "cases": [
+    {
+      "id": "case_01_auth",
+      "class": "Case01Auth",
+      "tests": 5,
+      "failures": 0,
+      "errors": 5,
+      "skipped": 0,
+      "passed": false,
+      "tests_passed": 0,
+      "problems": [
+        {
+          "test": "test_cross_entity_is_hidden (test_ledger.Case01Auth.test_cross_entity_is_hidden)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_post_requires_review (test_ledger.Case01Auth.test_post_requires_review)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_returned_entries_are_copies (test_ledger.Case01Auth.test_returned_entries_are_copies)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_roles_and_balanced_lines (test_ledger.Case01Auth.test_roles_and_balanced_lines)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_three_way_segregation (test_ledger.Case01Auth.test_three_way_segregation)",
+          "last": "NotImplementedError"
+        }
+      ],
+      "exit_code": 1,
+      "worker_stderr_tail": "Traceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 61, in test_cross_entity_is_hidden\n    wf.add_entity(\"E1\")\n  File \"/sandbox/harbor/kelpl/environment/kelpl/auth.py\", line 19, in add_entity\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 72, in test_post_requires_review\n    wf.add_principal(self.p(\"m\", \"E1\", \"maker\"))\n  File \"/sandbox/harbor/kelpl/environment/kelpl/auth.py\", line 22, in add_principal\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 80, in test_returned_entries_are_copies\n    wf.add_principal(self.p(\"m\", \"E1\", \"maker\"))\n  File \"/sandbox/harbor/kelpl/environment/kelpl/auth.py\", line 22, in add_principal\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 50, in test_roles_and_balanced_lines\n    wf.add_principal(self.p(\"m\", \"E1\", \"maker\"))\n  File \"/sandbox/harbor/kelpl/environment/kelpl/auth.py\", line 22, in add_principal\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 34, in test_three_way_segregation\n    wf.add_entity(\"E1\")\n  File \"/sandbox/harbor/kelpl/environment/kelpl/auth.py\", line 19, in add_entity\n    raise NotImplementedError\nNotImplementedError"
+    },
+    {
+      "id": "case_02_contracts",
+      "class": "Case02Contracts",
+      "tests": 5,
+      "failures": 0,
+      "errors": 5,
+      "skipped": 0,
+      "passed": false,
+      "tests_passed": 0,
+      "problems": [
+        {
+          "test": "test_allocation_residual_tie_break (test_ledger.Case02Contracts.test_allocation_residual_tie_break)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_amendment_is_prospective_from_effective_date (test_ledger.Case02Contracts.test_amendment_is_prospective_from_effective_date)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_effective_dates_and_missing_contracts (test_ledger.Case02Contracts.test_effective_dates_and_missing_contracts)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_invalid_inputs (test_ledger.Case02Contracts.test_invalid_inputs)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_obligation_objects_and_duplicate_registration (test_ledger.Case02Contracts.test_obligation_objects_and_duplicate_registration)",
+          "last": "NotImplementedError"
+        }
+      ],
+      "exit_code": 1,
+      "worker_stderr_tail": "kelpl/contractd.py\", line 28, in register\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 104, in test_amendment_is_prospective_from_effective_date\n    cs.register(\"E1\", \"C1\", \"CUST-SYN-1\", \"USD\", 10000, obs, \"2024-01-01\")\n  File \"/sandbox/harbor/kelpl/environment/kelpl/contractd.py\", line 28, in register\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 117, in test_effective_dates_and_missing_contracts\n    self.assert_code(\"E_NOT_FOUND\", cs.version_at, \"E1\", \"C1\", \"2024-01-01\")\n  File \"/judge/test_ledger.py\", line 20, in assert_code\n    fn(*args, **kwargs)\n  File \"/sandbox/harbor/kelpl/environment/kelpl/contractd.py\", line 34, in version_at\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 126, in test_invalid_inputs\n    self.assert_code(\"E_VALIDATION\", cs.register, \"E1\", \"C1\", \"K\", \"USD\", 100, [], \"2024-01-01\")\n  File \"/judge/test_ledger.py\", line 20, in assert_code\n    fn(*args, **kwargs)\n  File \"/sandbox/harbor/kelpl/environment/kelpl/contractd.py\", line 28, in register\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 136, in test_obligation_objects_and_duplicate_registration\n    cs.register(\"E1\", \"C1\", \"CUST-SYN-1\", \"USD\", 1001, obs, \"2024-01-01\")\n  File \"/sandbox/harbor/kelpl/environment/kelpl/contractd.py\", line 28, in register\n    raise NotImplementedError\nNotImplementedError"
+    },
+    {
+      "id": "case_03_billing",
+      "class": "Case03Billing",
+      "tests": 5,
+      "failures": 0,
+      "errors": 5,
+      "skipped": 0,
+      "passed": false,
+      "tests_passed": 0,
+      "problems": [
+        {
+          "test": "test_credit_allocation_and_netting (test_ledger.Case03Billing.test_credit_allocation_and_netting)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_credit_validation_idempotency (test_ledger.Case03Billing.test_credit_validation_idempotency)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_cross_month_split_leap_year (test_ledger.Case03Billing.test_cross_month_split_leap_year)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_invalid_ranges (test_ledger.Case03Billing.test_invalid_ranges)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_invoice_idempotency_and_conflict (test_ledger.Case03Billing.test_invoice_idempotency_and_conflict)",
+          "last": "NotImplementedError"
+        }
+      ],
+      "exit_code": 1,
+      "worker_stderr_tail": "test_ledger.py\", line 176, in test_credit_validation_idempotency\n    bs.issue_invoice(\"E1\", \"B1\", \"C1\", \"2024-01-01\", \"2024-01-31\", 100, \"2024-01-01\")\n  File \"/sandbox/harbor/kelpl/environment/kelpl/billing.py\", line 8, in issue_invoice\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 144, in test_cross_month_split_leap_year\n    inv = bs.issue_invoice(\"E1\", \"B1\", \"C1\", \"2024-01-30\", \"2024-03-02\", 100, \"2024-01-30\")\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sandbox/harbor/kelpl/environment/kelpl/billing.py\", line 8, in issue_invoice\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 186, in test_invalid_ranges\n    self.assert_code(\"E_VALIDATION\", bs.issue_invoice, \"E1\", \"B1\", \"C1\", \"2024-02-01\", \"2024-01-31\", 100, \"2024-01-31\")\n  File \"/judge/test_ledger.py\", line 20, in assert_code\n    fn(*args, **kwargs)\n  File \"/sandbox/harbor/kelpl/environment/kelpl/billing.py\", line 8, in issue_invoice\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 155, in test_invoice_idempotency_and_conflict\n    first = bs.issue_invoice(\"E1\", \"B1\", \"C1\", \"2024-01-01\", \"2024-01-31\", 100, \"2024-01-01\")\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sandbox/harbor/kelpl/environment/kelpl/billing.py\", line 8, in issue_invoice\n    raise NotImplementedError\nNotImplementedError"
+    },
+    {
+      "id": "case_04_recognition",
+      "class": "Case04Recognition",
+      "tests": 5,
+      "failures": 0,
+      "errors": 5,
+      "skipped": 0,
+      "passed": false,
+      "tests_passed": 0,
+      "problems": [
+        {
+          "test": "test_delivery_timestamp_uses_utc_month (test_ledger.Case04Recognition.test_delivery_timestamp_uses_utc_month)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_point_not_delivered_and_period_order (test_ledger.Case04Recognition.test_point_not_delivered_and_period_order)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_progress_reversal_and_half_up (test_ledger.Case04Recognition.test_progress_reversal_and_half_up)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_utc_period_boundaries (test_ledger.Case04Recognition.test_utc_period_boundaries)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_validation_and_locked_check (test_ledger.Case04Recognition.test_validation_and_locked_check)",
+          "last": "NotImplementedError"
+        }
+      ],
+      "exit_code": 1,
+      "worker_stderr_tail": "^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sandbox/harbor/kelpl/environment/kelpl/contractd.py\", line 28, in register\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 240, in test_point_not_delivered_and_period_order\n    cs.register(\"E1\", \"C6\", \"CUST-SYN-6\", \"USD\", 500,\n  File \"/sandbox/harbor/kelpl/environment/kelpl/contractd.py\", line 28, in register\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 226, in test_progress_reversal_and_half_up\n    cs.register(\"E1\", \"C5\", \"CUST-SYN-5\", \"USD\", 1000,\n  File \"/sandbox/harbor/kelpl/environment/kelpl/contractd.py\", line 28, in register\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 198, in test_utc_period_boundaries\n    self.assertEqual(utc_period(\"2024-02-01T00:30:00+09:00\"), \"2024-01\")\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sandbox/harbor/kelpl/environment/kelpl/earnd.py\", line 7, in utc_period\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 255, in test_validation_and_locked_check\n    self._contract(cs)\n  File \"/judge/test_ledger.py\", line 193, in _contract\n    return cs.register(\"E1\", \"C4\", \"CUST-SYN-4\", \"USD\", 12000,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sandbox/harbor/kelpl/environment/kelpl/contractd.py\", line 28, in register\n    raise NotImplementedError\nNotImplementedError"
+    },
+    {
+      "id": "case_05_deferred",
+      "class": "Case05Deferred",
+      "tests": 4,
+      "failures": 0,
+      "errors": 4,
+      "skipped": 0,
+      "passed": false,
+      "tests_passed": 0,
+      "problems": [
+        {
+          "test": "test_facade_rollforward_uses_period_movements (test_ledger.Case05Deferred.test_facade_rollforward_uses_period_movements)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_negative_and_invalid (test_ledger.Case05Deferred.test_negative_and_invalid)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_rollforward_identity (test_ledger.Case05Deferred.test_rollforward_identity)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_rollforward_rejects_missing_recognized_negative (test_ledger.Case05Deferred.test_rollforward_rejects_missing_recognized_negative)",
+          "last": "NotImplementedError"
+        }
+      ],
+      "exit_code": 1,
+      "worker_stderr_tail": "Traceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 279, in test_facade_rollforward_uses_period_movements\n    ledger.register_contract(\"E1\", \"C1\", \"CUST-SYN-1\", \"USD\", 2000,\n  File \"/sandbox/harbor/kelpl/environment/kelpl/engine.py\", line 26, in register_contract\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 271, in test_negative_and_invalid\n    self.assert_code(\"E_NEGATIVE_DEFERRED\", rollforward, 0, 100, 101, 0)\n  File \"/judge/test_ledger.py\", line 20, in assert_code\n    fn(*args, **kwargs)\n  File \"/sandbox/harbor/kelpl/environment/kelpl/earnd.py\", line 11, in rollforward\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 265, in test_rollforward_identity\n    out = rollforward(1000, 3300, 2400, 50)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sandbox/harbor/kelpl/environment/kelpl/earnd.py\", line 11, in rollforward\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 292, in test_rollforward_rejects_missing_recognized_negative\n    self.assert_code(\"E_NEGATIVE_DEFERRED\", rollforward, 100, 0, 200, 0)\n  File \"/judge/test_ledger.py\", line 20, in assert_code\n    fn(*args, **kwargs)\n  File \"/sandbox/harbor/kelpl/environment/kelpl/earnd.py\", line 11, in rollforward\n    raise NotImplementedError\nNotImplementedError"
+    },
+    {
+      "id": "case_06_variable",
+      "class": "Case06Variable",
+      "tests": 5,
+      "failures": 0,
+      "errors": 5,
+      "skipped": 0,
+      "passed": false,
+      "tests_passed": 0,
+      "problems": [
+        {
+          "test": "test_approved_range (test_ledger.Case06Variable.test_approved_range)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_prospective_schedule_and_residual (test_ledger.Case06Variable.test_prospective_schedule_and_residual)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_range_validation_and_facade (test_ledger.Case06Variable.test_range_validation_and_facade)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_retrospective_catch_up (test_ledger.Case06Variable.test_retrospective_catch_up)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_revision_validation (test_ledger.Case06Variable.test_revision_validation)",
+          "last": "NotImplementedError"
+        }
+      ],
+      "exit_code": 1,
+      "worker_stderr_tail": "Traceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 299, in test_approved_range\n    vc.set_range(\"A\", 500, 1500)\n  File \"/sandbox/harbor/kelpl/environment/kelpl/earnd.py\", line 30, in set_range\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 318, in test_prospective_schedule_and_residual\n    vc.set_range(\"A\", 500, 2000)\n  File \"/sandbox/harbor/kelpl/environment/kelpl/earnd.py\", line 30, in set_range\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 337, in test_range_validation_and_facade\n    self.assert_code(\"E_VALIDATION\", vc.set_range, \"A\", -1, 10)\n  File \"/judge/test_ledger.py\", line 20, in assert_code\n    fn(*args, **kwargs)\n  File \"/sandbox/harbor/kelpl/environment/kelpl/earnd.py\", line 30, in set_range\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 309, in test_retrospective_catch_up\n    vc.set_range(\"A\", 500, 2000)\n  File \"/sandbox/harbor/kelpl/environment/kelpl/earnd.py\", line 30, in set_range\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 329, in test_revision_validation\n    vc.set_range(\"A\", 500, 1500)\n  File \"/sandbox/harbor/kelpl/environment/kelpl/earnd.py\", line 30, in set_range\n    raise NotImplementedError\nNotImplementedError"
+    },
+    {
+      "id": "case_07_intercompany",
+      "class": "Case07Intercompany",
+      "tests": 5,
+      "failures": 0,
+      "errors": 5,
+      "skipped": 0,
+      "passed": false,
+      "tests_passed": 0,
+      "problems": [
+        {
+          "test": "test_fx_conversion_half_up (test_ledger.Case07Intercompany.test_fx_conversion_half_up)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_fx_settlement_gain_loss (test_ledger.Case07Intercompany.test_fx_settlement_gain_loss)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_intercompany_elimination_matched (test_ledger.Case07Intercompany.test_intercompany_elimination_matched)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_intercompany_mismatch_raises (test_ledger.Case07Intercompany.test_intercompany_mismatch_raises)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_self_trade_and_validation (test_ledger.Case07Intercompany.test_self_trade_and_validation)",
+          "last": "NotImplementedError"
+        }
+      ],
+      "exit_code": 1,
+      "worker_stderr_tail": "085000), 110)\n                     ^^^^^^^^^^^^^^^^^^^^^\n  File \"/sandbox/harbor/kelpl/environment/kelpl/closed.py\", line 7, in convert\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 356, in test_fx_settlement_gain_loss\n    gain = fx_settlement(100000, 1085000, 110000)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sandbox/harbor/kelpl/environment/kelpl/closed.py\", line 11, in fx_settlement\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 369, in test_intercompany_elimination_matched\n    out = eliminate(entries)\n          ^^^^^^^^^^^^^^^^^^\n  File \"/sandbox/harbor/kelpl/environment/kelpl/closed.py\", line 15, in eliminate\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 388, in test_intercompany_mismatch_raises\n    self.assert_code(\"E_RECON\", eliminate, entries)\n  File \"/judge/test_ledger.py\", line 20, in assert_code\n    fn(*args, **kwargs)\n  File \"/sandbox/harbor/kelpl/environment/kelpl/closed.py\", line 15, in eliminate\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 394, in test_self_trade_and_validation\n    self.assert_code(\"E_VALIDATION\", eliminate, entries)\n  File \"/judge/test_ledger.py\", line 20, in assert_code\n    fn(*args, **kwargs)\n  File \"/sandbox/harbor/kelpl/environment/kelpl/closed.py\", line 15, in eliminate\n    raise NotImplementedError\nNotImplementedError"
+    },
+    {
+      "id": "case_08_close",
+      "class": "Case08Close",
+      "tests": 5,
+      "failures": 0,
+      "errors": 5,
+      "skipped": 0,
+      "passed": false,
+      "tests_passed": 0,
+      "problems": [
+        {
+          "test": "test_adjustment_validation (test_ledger.Case08Close.test_adjustment_validation)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_close_service_trial_balance_empty (test_ledger.Case08Close.test_close_service_trial_balance_empty)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_late_adjustment_books_in_open_period_with_audit (test_ledger.Case08Close.test_late_adjustment_books_in_open_period_with_audit)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_lock_permissions_and_duplicate (test_ledger.Case08Close.test_lock_permissions_and_duplicate)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_locked_period_blocks_new_entries_and_post (test_ledger.Case08Close.test_locked_period_blocks_new_entries_and_post)",
+          "last": "NotImplementedError"
+        }
+      ],
+      "exit_code": 1,
+      "worker_stderr_tail": "e 11, in add_entity\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 474, in test_close_service_trial_balance_empty\n    tb = cs.trial_balance(\"E1\", \"2024-01\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sandbox/harbor/kelpl/environment/kelpl/closed.py\", line 35, in trial_balance\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 437, in test_late_adjustment_books_in_open_period_with_audit\n    ledger = self._ledger()\n             ^^^^^^^^^^^^^^\n  File \"/judge/test_ledger.py\", line 402, in _ledger\n    ledger.add_entity(\"E1\")\n  File \"/sandbox/harbor/kelpl/environment/kelpl/engine.py\", line 11, in add_entity\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 417, in test_lock_permissions_and_duplicate\n    ledger = self._ledger()\n             ^^^^^^^^^^^^^^\n  File \"/judge/test_ledger.py\", line 402, in _ledger\n    ledger.add_entity(\"E1\")\n  File \"/sandbox/harbor/kelpl/environment/kelpl/engine.py\", line 11, in add_entity\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 428, in test_locked_period_blocks_new_entries_and_post\n    ledger = self._ledger()\n             ^^^^^^^^^^^^^^\n  File \"/judge/test_ledger.py\", line 402, in _ledger\n    ledger.add_entity(\"E1\")\n  File \"/sandbox/harbor/kelpl/environment/kelpl/engine.py\", line 11, in add_entity\n    raise NotImplementedError\nNotImplementedError"
+    },
+    {
+      "id": "case_09_outbox",
+      "class": "Case09Outbox",
+      "tests": 5,
+      "failures": 0,
+      "errors": 5,
+      "skipped": 0,
+      "passed": false,
+      "tests_passed": 0,
+      "problems": [
+        {
+          "test": "test_consumer_is_idempotent_across_redelivery (test_ledger.Case09Outbox.test_consumer_is_idempotent_across_redelivery)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_duplicate_stage_and_failed_handler (test_ledger.Case09Outbox.test_duplicate_stage_and_failed_handler)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_new_consumer_skips_duplicate_event_ids (test_ledger.Case09Outbox.test_new_consumer_skips_duplicate_event_ids)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_outbox_visibility_commit_and_rollback (test_ledger.Case09Outbox.test_outbox_visibility_commit_and_rollback)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_relay_crash_publishes_duplicate_id (test_ledger.Case09Outbox.test_relay_crash_publishes_duplicate_id)",
+          "last": "NotImplementedError"
+        }
+      ],
+      "exit_code": 1,
+      "worker_stderr_tail": "\", line 515, in test_consumer_is_idempotent_across_redelivery\n    ob.stage(\"tx1\", \"invoice.issued\", \"B1\", {\"amount\": 100}, event_id=\"evt-A\")\n  File \"/sandbox/harbor/kelpl/environment/kelpl/outbox.py\", line 12, in stage\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 532, in test_duplicate_stage_and_failed_handler\n    ob.stage(\"tx1\", \"x\", \"A\", {}, event_id=\"evt-A\")\n  File \"/sandbox/harbor/kelpl/environment/kelpl/outbox.py\", line 12, in stage\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 549, in test_new_consumer_skips_duplicate_event_ids\n    broker.publish(\"s\", {\"event_id\": \"evt-X\", \"payload\": 1})\n  File \"/sandbox/harbor/kelpl/environment/kelpl/outbox.py\", line 29, in publish\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 482, in test_outbox_visibility_commit_and_rollback\n    ev = ob.stage(\"tx1\", \"contract.created\", \"C1\", {\"price\": 100})\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sandbox/harbor/kelpl/environment/kelpl/outbox.py\", line 12, in stage\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 498, in test_relay_crash_publishes_duplicate_id\n    ob.stage(\"tx1\", \"contract.created\", \"C1\", {\"price\": 100}, event_id=\"evt-A\")\n  File \"/sandbox/harbor/kelpl/environment/kelpl/outbox.py\", line 12, in stage\n    raise NotImplementedError\nNotImplementedError"
+    },
+    {
+      "id": "case_10_migration",
+      "class": "Case10Migration",
+      "tests": 6,
+      "failures": 0,
+      "errors": 6,
+      "skipped": 0,
+      "passed": false,
+      "tests_passed": 0,
+      "problems": [
+        {
+          "test": "test_dedupe_identical_and_conflict (test_ledger.Case10Migration.test_dedupe_identical_and_conflict)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_facade_migration_passthrough (test_ledger.Case10Migration.test_facade_migration_passthrough)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_legacy_write_always_read_only (test_ledger.Case10Migration.test_legacy_write_always_read_only)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_migrate_conflict_and_mismatch_refused (test_ledger.Case10Migration.test_migrate_conflict_and_mismatch_refused)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_migrate_quarantine_and_approve (test_ledger.Case10Migration.test_migrate_quarantine_and_approve)",
+          "last": "NotImplementedError"
+        },
+        {
+          "test": "test_parse_legacy_amount (test_ledger.Case10Migration.test_parse_legacy_amount)",
+          "last": "NotImplementedError"
+        }
+      ],
+      "exit_code": 1,
+      "worker_stderr_tail": "t call last):\n  File \"/judge/test_ledger.py\", line 652, in test_facade_migration_passthrough\n    out = ledger.migrate_legacy(legacy, dry_run=True)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sandbox/harbor/kelpl/environment/kelpl/engine.py\", line 71, in migrate_legacy\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 640, in test_legacy_write_always_read_only\n    legacy_write(mode)\n  File \"/sandbox/harbor/kelpl/environment/kelpl/migration.py\", line 19, in legacy_write\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 620, in test_migrate_conflict_and_mismatch_refused\n    out = migrate(conflicting)\n          ^^^^^^^^^^^^^^^^^^^^\n  File \"/sandbox/harbor/kelpl/environment/kelpl/migration.py\", line 15, in migrate\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 599, in test_migrate_quarantine_and_approve\n    out = migrate(legacy)\n          ^^^^^^^^^^^^^^^\n  File \"/sandbox/harbor/kelpl/environment/kelpl/migration.py\", line 15, in migrate\n    raise NotImplementedError\nNotImplementedError\n\nTraceback (most recent call last):\n  File \"/judge/test_ledger.py\", line 560, in test_parse_legacy_amount\n    self.assertEqual(parse_legacy_amount(\"1,234.50\"), 123450)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sandbox/harbor/kelpl/environment/kelpl/migration.py\", line 7, in parse_legacy_amount\n    raise NotImplementedError\nNotImplementedError"
+    }
+  ]
+}

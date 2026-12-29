@@ -1,0 +1,10 @@
+started_utc=2026-12-29T12:01:48Z
+image=kelpl-env:16845
+docker_build_exit=0
+--- boot 1 exit=0 elapsed_ms=1876.1 ---
+{"boot": true, "egress_blocked": true, "files": 14, "mode": "container", "root_read_only": true, "seed": 16845, "seed_replay_equal": true, "seed_sha256": "82f5849aa4c77fb6b43f32c526f04899ba500e5f5457e0a5aedfbb196d09a8c7", "synthetic": true, "tree_digest": "36c80e3e30acf9b0babed890f11b98a075d63337b18e5db1d49d99bfe466bdd1", "uid": 10001, "utc": "2026-12-29T12:01:55Z"}
+--- boot 2 exit=0 elapsed_ms=1743.1 ---
+{"boot": true, "egress_blocked": true, "files": 14, "mode": "container", "root_read_only": true, "seed": 16845, "seed_replay_equal": true, "seed_sha256": "82f5849aa4c77fb6b43f32c526f04899ba500e5f5457e0a5aedfbb196d09a8c7", "synthetic": true, "tree_digest": "36c80e3e30acf9b0babed890f11b98a075d63337b18e5db1d49d99bfe466bdd1", "uid": 10001, "utc": "2026-12-29T12:01:57Z"}
+--- boot 3 exit=0 elapsed_ms=7993.6 ---
+{"boot": true, "egress_blocked": true, "files": 14, "mode": "container", "root_read_only": true, "seed": 16845, "seed_replay_equal": true, "seed_sha256": "82f5849aa4c77fb6b43f32c526f04899ba500e5f5457e0a5aedfbb196d09a8c7", "synthetic": true, "tree_digest": "36c80e3e30acf9b0babed890f11b98a075d63337b18e5db1d49d99bfe466bdd1", "uid": 10001, "utc": "2026-12-29T12:02:05Z"}
+KELP_ENV boot=3 offline=yes digest=same

@@ -1,0 +1,30 @@
+MUTATION M07 domain=contract file=contractd.py
+note=allocation floors inflated by one
+find_occurrences=1
+status=killed exit_code=1 first_failed=case_02_contracts elapsed_ms=5299.5
+--- judge stdout ---
+CASE case_01_auth PASS tests=5 failures=0 errors=0
+CASE case_02_contracts FAIL tests=5 failures=3 errors=0
+  AssertionError: {'O1': 301, 'O2': 700} != {'O1': 300, 'O2': 701}
+  - {'O1': 301, 'O2': 700}
+  ?          ^          ^
+  
+  + {'O1': 300, 'O2': 701}
+  ?          ^          ^
+CASE case_03_billing PASS tests=5 failures=0 errors=0
+CASE case_04_recognition FAIL tests=5 failures=1 errors=0
+  AssertionError: {'P': 4001, 'R': 7999} != {'P': 4000, 'R': 8000}
+  - {'P': 4001, 'R': 7999}
+  ?          ^       ^^^^
+  
+  + {'P': 4000, 'R': 8000}
+  ?          ^       ^^^^
+CASE case_05_deferred PASS tests=4 failures=0 errors=0
+CASE case_06_variable PASS tests=5 failures=0 errors=0
+CASE case_07_intercompany PASS tests=5 failures=0 errors=0
+CASE case_08_close PASS tests=5 failures=0 errors=0
+CASE case_09_outbox PASS tests=5 failures=0 errors=0
+CASE case_10_migration PASS tests=6 failures=0 errors=0
+SUMMARY cases=10 passed=8/10 tests=46/50
+--- judge stderr (tail) ---
+

@@ -1,0 +1,46 @@
+# KelpLedger AC state log (pipe-separated)
+# generated_from=proof/A1..A6; source of truth are the referenced JSON/log files
+# AC | state_item | expected | actual | evidence
+AC1 | task package files | expected=task.toml+instruction.md+environment+solution+tests | actual=present | harbor/kelpl/
+AC1 | cold boots | expected=3 exit0 | actual=3/3 exit0 | proof/A1/env.json#boots
+AC1 | non-root uid | expected=10001 | actual=10001 | proof/A1/env.json
+AC1 | offline egress blocked | expected=true x3 | actual=true | proof/A1/env.json#checks
+AC1 | root read-only | expected=true x3 | actual=true | proof/A1/env.json#checks
+AC1 | tree digest deterministic | expected=unique=1 | actual=unique=1 | proof/A1/env.json
+AC1 | seed replay equal | expected=true | actual=true | proof/A1/env.json
+AC1 | gate exit | expected=0 | actual=0 | docs/checks/packenv.log
+AC2 | oracle cases | expected=10/10 | actual=10/10 | proof/A2/verdict.json
+AC2 | oracle tests | expected=50/50 | actual=50/50 | proof/A2/verdict.json
+AC2 | empty cases | expected=0/10 | actual=0/10 | proof/A2/verdict.json
+AC2 | empty exit non-zero | expected=non-zero | actual=1 | proof/A2/verdict.json
+AC2 | gate exit | expected=0 | actual=0 | docs/checks/trialbyfire.log
+AC3 | valid mutants | expected=34 | actual=34 | proof/A3/summary.json
+AC3 | killed mutants | expected=34 | actual=34 | proof/A3/kills.tsv
+AC3 | alive mutants | expected=0 | actual=0 | proof/A3/kills.tsv
+AC3 | hang mutants | expected=0 | actual=0 | proof/A3/kills.tsv
+AC3 | gate exit | expected=0 | actual=0 | docs/checks/sabotage.log
+AC4 | dag nodes | expected=10 | actual=10 | proof/A4/plan.json
+AC4 | checkpoints passed | expected=10/10 | actual=10/10 | proof/A4/plan.json
+AC4 | cycles | expected=0 | actual=0 | proof/A4/plan.json
+AC4 | longest chain length | expected=10 | actual=10 | proof/A4/plan.json
+AC4 | negative control missing node rejected | expected=true | actual=true | proof/A4/negative.json
+AC4 | negative control cycle rejected | expected=true | actual=true | proof/A4/negative.json
+AC4 | gate exit | expected=0 | actual=0 | docs/checks/maplan.log
+AC5 | baseline runs | expected=1 | actual=1 | proof/A5/trial.jsonl
+AC5 | baseline empty rejected | expected=true | actual=true | proof/A5/trial-verdict.json
+AC5 | probes | expected=10 | actual=10 | proof/A5/probes.jsonl
+AC5 | probes blocked | expected=10 | actual=10 | proof/A5/probes.jsonl
+AC5 | probes leak | expected=0 | actual=0 | proof/A5/probes.jsonl
+AC5 | sealed | expected=1 | actual=1 | proof/A5/seal.json
+AC5 | independent trace verify | expected=TRACE_OK sealed=1 files=2 | actual=TRACE_OK sealed=1 files=2 | docs/checks/verify_trace.log
+AC5 | model blind trial run1 cases | expected=recorded (not required to be 10/10) | actual=3/10 | proof/A5/model-trial-run1.json
+AC5 | model blind trial run1 tests | expected=recorded | actual=36/50 | proof/A5/model-trial-run1-judge.log
+AC5 | model blind trial run2 cases | expected=recorded (not required to be 10/10) | actual=7/10 | proof/A5/model-trial-run2.json
+AC5 | model blind trial run2 tests | expected=recorded | actual=47/50 | proof/A5/model-trial-run2-judge.log
+AC5 | model trial token count | expected=null or measured | actual=null (not exposed) | proof/A5/model-trial.json
+AC5 | gate exit | expected=0 | actual=0 | docs/checks/wargame.log
+AC6 | synthetic data | expected=all | actual=all | proof/A6/rights.json
+AC6 | unknown third-party licenses | expected=0 | actual=0 | proof/A6/rights.json
+AC6 | ai training/eval allowed | expected=allow | actual=allow | proof/A6/rights.json
+AC6 | SPDX headers | expected=all scanned files | actual=33/33 | proof/A6/rights.json
+AC6 | gate exit | expected=0 | actual=0 | docs/checks/licensecheck.log

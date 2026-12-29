@@ -1,0 +1,11 @@
+--- a/kelpl/earnd.py
++++ b/kelpl/earnd.py
+@@ -72,7 +72,7 @@
+             raise KelpError("E_VALIDATION", "progress must be a number", 422)
+         if not pct.is_finite() or pct < 0 or pct > 100:
+             raise KelpError("E_VALIDATION", "progress must be within 0..100", 422)
+-        return int((Decimal(amount) * pct / Decimal(100)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
++        return int(Decimal(amount) * pct / Decimal(100))
+     raise KelpError("E_VALIDATION", "unknown obligation method", 422)
+ 
+ 

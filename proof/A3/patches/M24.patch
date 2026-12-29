@@ -1,0 +1,11 @@
+--- a/kelpl/closed.py
++++ b/kelpl/closed.py
+@@ -65,7 +65,7 @@
+     for pair in sorted(pairs):
+         directions = pairs[pair]["directions"]
+         values = list(directions.values())
+-        if len(values) != 2 or values[0] != values[1]:
++        if len(values) != 2:
+             raise KelpError("E_RECON", f"intercompany pair {pair} does not reconcile", 409)
+         pair_list.append({"pair": pair, "total": values[0], "directions": dict(sorted(directions.items())), "matched": True})
+     eliminations = [

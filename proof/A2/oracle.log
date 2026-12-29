@@ -1,0 +1,17 @@
+command=['C:\\Users\\Administrator\\.venvs\\hf-bgm\\Scripts\\python.exe', 'E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\kelpledger\\harbor\\kelpl\\tests\\judge_runner.py', '--solution', 'E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\kelpledger\\harbor\\kelpl\\solution', '--json', 'E:\\AI接单\\Clawhunt-3\\delivery\\work\\16845\\kelpledger\\proof\\A2\\oracle.json']
+exit_code=0
+elapsed_ms=7178.7
+--- stdout ---
+CASE case_01_auth PASS tests=5 failures=0 errors=0
+CASE case_02_contracts PASS tests=5 failures=0 errors=0
+CASE case_03_billing PASS tests=5 failures=0 errors=0
+CASE case_04_recognition PASS tests=5 failures=0 errors=0
+CASE case_05_deferred PASS tests=4 failures=0 errors=0
+CASE case_06_variable PASS tests=5 failures=0 errors=0
+CASE case_07_intercompany PASS tests=5 failures=0 errors=0
+CASE case_08_close PASS tests=5 failures=0 errors=0
+CASE case_09_outbox PASS tests=5 failures=0 errors=0
+CASE case_10_migration PASS tests=6 failures=0 errors=0
+SUMMARY cases=10 passed=10/10 tests=50/50
+--- stderr ---
+

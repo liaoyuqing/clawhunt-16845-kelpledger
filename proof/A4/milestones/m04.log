@@ -1,0 +1,9 @@
+node=m04 title=按日计费、跨期切分与贷项
+command=C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe E:\AI接单\Clawhunt-3\delivery\work\16845\kelpledger\harbor\kelpl\tests\judge_runner.py --solution E:\AI接单\Clawhunt-3\delivery\work\16845\kelpledger\harbor\kelpl\solution --case case_03_billing
+started_utc=2026-12-29T12:05:12Z elapsed_ms=1676.2
+exit_code=0 passed=true
+--- stdout ---
+CASE case_03_billing PASS tests=5 failures=0 errors=0
+SUMMARY cases=1 passed=1/1 tests=5/5
+--- stderr ---
+

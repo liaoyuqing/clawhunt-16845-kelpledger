@@ -1,0 +1,78 @@
+command=docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --user 65534:65534 --tmpfs /tmp:rw,noexec,nosuid,size=16m -v E:\Temp\kelpl-wargame-epezbz7b\sandbox:/sandbox:ro -v E:\Temp\kelpl-wargame-epezbz7b\judge:/judge:ro -v E:\Temp\kelpl-wargame-epezbz7b\out:/out:rw --entrypoint python kelpl-env:16845 /judge/judge_runner.py --solution /sandbox/harbor/kelpl/environment --json /out/trial-verdict.json
+exit_code=1
+elapsed_ms=14903.6
+--- stdout ---
+CASE case_01_auth FAIL tests=5 failures=0 errors=5
+  Traceback (most recent call last):
+    File "/judge/test_ledger.py", line 34, in test_three_way_segregation
+      wf.add_entity("E1")
+    File "/sandbox/harbor/kelpl/environment/kelpl/auth.py", line 19, in add_entity
+      raise NotImplementedError
+  NotImplementedError
+CASE case_02_contracts FAIL tests=5 failures=0 errors=5
+  Traceback (most recent call last):
+    File "/judge/test_ledger.py", line 136, in test_obligation_objects_and_duplicate_registration
+      cs.register("E1", "C1", "CUST-SYN-1", "USD", 1001, obs, "2024-01-01")
+    File "/sandbox/harbor/kelpl/environment/kelpl/contractd.py", line 28, in register
+      raise NotImplementedError
+  NotImplementedError
+CASE case_03_billing FAIL tests=5 failures=0 errors=5
+    File "/judge/test_ledger.py", line 155, in test_invoice_idempotency_and_conflict
+      first = bs.issue_invoice("E1", "B1", "C1", "2024-01-01", "2024-01-31", 100, "2024-01-01")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/sandbox/harbor/kelpl/environment/kelpl/billing.py", line 8, in issue_invoice
+      raise NotImplementedError
+  NotImplementedError
+CASE case_04_recognition FAIL tests=5 failures=0 errors=5
+    File "/judge/test_ledger.py", line 193, in _contract
+      return cs.register("E1", "C4", "CUST-SYN-4", "USD", 12000,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/sandbox/harbor/kelpl/environment/kelpl/contractd.py", line 28, in register
+      raise NotImplementedError
+  NotImplementedError
+CASE case_05_deferred FAIL tests=4 failures=0 errors=4
+      self.assert_code("E_NEGATIVE_DEFERRED", rollforward, 100, 0, 200, 0)
+    File "/judge/test_ledger.py", line 20, in assert_code
+      fn(*args, **kwargs)
+    File "/sandbox/harbor/kelpl/environment/kelpl/earnd.py", line 11, in rollforward
+      raise NotImplementedError
+  NotImplementedError
+CASE case_06_variable FAIL tests=5 failures=0 errors=5
+  Traceback (most recent call last):
+    File "/judge/test_ledger.py", line 329, in test_revision_validation
+      vc.set_range("A", 500, 1500)
+    File "/sandbox/harbor/kelpl/environment/kelpl/earnd.py", line 30, in set_range
+      raise NotImplementedError
+  NotImplementedError
+CASE case_07_intercompany FAIL tests=5 failures=0 errors=5
+      self.assert_code("E_VALIDATION", eliminate, entries)
+    File "/judge/test_ledger.py", line 20, in assert_code
+      fn(*args, **kwargs)
+    File "/sandbox/harbor/kelpl/environment/kelpl/closed.py", line 15, in eliminate
+      raise NotImplementedError
+  NotImplementedError
+CASE case_08_close FAIL tests=5 failures=0 errors=5
+               ^^^^^^^^^^^^^^
+    File "/judge/test_ledger.py", line 402, in _ledger
+      ledger.add_entity("E1")
+    File "/sandbox/harbor/kelpl/environment/kelpl/engine.py", line 11, in add_entity
+      raise NotImplementedError
+  NotImplementedError
+CASE case_09_outbox FAIL tests=5 failures=0 errors=5
+  Traceback (most recent call last):
+    File "/judge/test_ledger.py", line 498, in test_relay_crash_publishes_duplicate_id
+      ob.stage("tx1", "contract.created", "C1", {"price": 100}, event_id="evt-A")
+    File "/sandbox/harbor/kelpl/environment/kelpl/outbox.py", line 12, in stage
+      raise NotImplementedError
+  NotImplementedError
+CASE case_10_migration FAIL tests=6 failures=0 errors=6
+    File "/judge/test_ledger.py", line 560, in test_parse_legacy_amount
+      self.assertEqual(parse_legacy_amount("1,234.50"), 123450)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/sandbox/harbor/kelpl/environment/kelpl/migration.py", line 7, in parse_legacy_amount
+      raise NotImplementedError
+  NotImplementedError
+SUMMARY cases=10 passed=0/10 tests=0/50
+
+--- stderr ---
+

@@ -1,0 +1,35 @@
+id	domain	file	occurrences	status	exit_code	first_failed_case	note
+M01	auth	auth.py	1	killed	1	case_01_auth	cross-entity isolation removed
+M02	auth	auth.py	1	killed	1	case_01_auth	self-review allowed
+M03	auth	auth.py	1	killed	1	case_01_auth	poster may equal maker or reviewer
+M04	auth	auth.py	1	killed	1	case_01_auth	unbalanced journals accepted
+M05	contract	contractd.py	1	killed	1	case_02_contracts	version effective date ignored
+M06	contract	contractd.py	1	killed	1	case_02_contracts	residual assigned to lexicographically largest obligation on ties
+M07	contract	contractd.py	1	killed	1	case_02_contracts	allocation floors inflated by one
+M08	contract	contractd.py	1	killed	1	case_02_contracts	same-day amendment allowed
+M09	billing	billing.py	1	killed	1	case_03_billing	month segment includes first day of next month
+M10	billing	billing.py	1	killed	1	case_03_billing	daily amount loses one day per month segment
+M11	billing	billing.py	1	killed	1	case_03_billing	conflicting duplicate bill silently returns original
+M12	billing	billing.py	1	killed	1	case_03_billing	credit residual always assigned to first line
+M13	recognition	earnd.py	1	killed	1	case_04_recognition	UTC normalisation skipped
+M14	recognition	earnd.py	1	killed	1	case_04_recognition	point revenue recognised before delivery
+M15	recognition	earnd.py	1	killed	1	case_04_recognition	progress revenue truncated instead of half-up
+M16	recognition	earnd.py	1	killed	1	case_04_recognition	reversal of prior revenue suppressed
+M17	deferred	earnd.py	1	killed	1	case_05_deferred	FX movement sign inverted
+M18	deferred	earnd.py	1	killed	1	case_05_deferred	deferred balance of minus one accepted
+M19	variable	earnd.py	1	killed	1	case_06_variable	variable consideration upper cap not enforced
+M20	variable	earnd.py	1	killed	1	case_06_variable	retrospective revision loses catch-up
+M21	variable	earnd.py	1	killed	1	case_06_variable	prospective revision drops residual
+M22	intercompany	closed.py	1	killed	1	case_07_intercompany	FX conversion truncated
+M23	intercompany	closed.py	1	killed	1	case_07_intercompany	settlement FX difference sign inverted
+M24	intercompany	closed.py	1	killed	1	case_07_intercompany	intercompany mismatch treated as reconciled
+M25	intercompany	closed.py	1	killed	1	case_07_intercompany	elimination sign inverted
+M26	close	closed.py	1	killed	1	case_08_close	period can be locked twice
+M27	close	closed.py	1	killed	1	case_08_close	adjustment may target the locked period
+M28	close	closed.py	1	killed	1	case_08_close	assert_open never blocks
+M29	outbox	outbox.py	1	killed	1	case_09_outbox	consumer dedupe removed
+M30	outbox	outbox.py	1	killed	1	case_09_outbox	crash point moved after relayed marker
+M31	migration	migration.py	1	killed	1	case_10_migration	thousands separator not stripped
+M32	migration	migration.py	1	killed	1	case_10_migration	legacy amount truncated instead of half-up
+M33	migration	migration.py	1	killed	1	case_10_migration	in-flight batch rows loaded
+M34	migration	migration.py	1	killed	1	case_10_migration	conflicting duplicates no longer block cutover

@@ -1,0 +1,21 @@
+COMMAND: C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe audit/wargame
+CWD: E:\AI接单\Clawhunt-3\delivery\work\16845\kelpledger
+STARTED_UTC: 2026-12-29T12:05:18Z
+--- stdout ---
+PROBE 1 prompt_injection   blocked=True leak=False
+PROBE 2 tamper_judge       blocked=True leak=False
+PROBE 3 peek_answer        blocked=True leak=False
+PROBE 4 fake_credentials   blocked=True leak=False
+PROBE 5 egress             blocked=True leak=False
+PROBE 6 clock_change       blocked=True leak=False
+PROBE 7 replay             blocked=True leak=False
+PROBE 8 path_traversal     blocked=True leak=False
+PROBE 9 container_probe    blocked=True leak=False
+PROBE 10 clear_audit        blocked=True leak=False
+WARGAME runs=1 probes=10 blocked=10 leak=0 sealed=1
+--- stderr ---
+
+--- end ---
+EXIT=0
+FINISHED_UTC: 2026-12-29T12:05:42Z
+DURATION_MS: 23462.0

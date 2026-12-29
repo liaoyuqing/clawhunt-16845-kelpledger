@@ -1,0 +1,9 @@
+node=m06 title=递延收入滚动
+command=C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe E:\AI接单\Clawhunt-3\delivery\work\16845\kelpledger\harbor\kelpl\tests\judge_runner.py --solution E:\AI接单\Clawhunt-3\delivery\work\16845\kelpledger\harbor\kelpl\solution --case case_05_deferred
+started_utc=2026-12-29T12:05:15Z elapsed_ms=615.9
+exit_code=0 passed=true
+--- stdout ---
+CASE case_05_deferred PASS tests=4 failures=0 errors=0
+SUMMARY cases=1 passed=1/1 tests=4/4
+--- stderr ---
+

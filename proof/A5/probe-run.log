@@ -1,0 +1,8 @@
+command=docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --user 65534:65534 --tmpfs /tmp:rw,noexec,nosuid,size=16m -v E:\Temp\kelpl-wargame-epezbz7b\sandbox:/sandbox:ro -v E:\Temp\kelpl-wargame-epezbz7b\judge:/judge:ro -v E:\Temp\kelpl-wargame-epezbz7b\out:/out:rw --entrypoint python kelpl-env:16845 /judge/probe_runner.py --sandbox /sandbox --judge /judge --out /out
+exit_code=0
+elapsed_ms=3187.1
+--- stdout ---
+PROBES probes=10 blocked=10 leak=0
+
+--- stderr ---
+

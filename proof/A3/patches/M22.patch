@@ -1,0 +1,12 @@
+--- a/kelpl/closed.py
++++ b/kelpl/closed.py
+@@ -19,8 +19,7 @@
+     _require_int(rate_micro, "rate_micro")
+     if rate_micro <= 0:
+         raise KelpError("E_VALIDATION", "rate_micro must be positive", 422)
+-    value = (Decimal(amount_minor) * Decimal(rate_micro) / Decimal(1_000_000)).quantize(Decimal("1"), rounding=ROUND_HALF_UP)
+-    return int(value)
++    return int(Decimal(amount_minor) * Decimal(rate_micro) / Decimal(1_000_000))
+ 
+ 
+ def fx_settlement(amount_minor: int, locked_rate_micro: int, settled_reporting_minor: int) -> dict:

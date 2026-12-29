@@ -1,0 +1,61 @@
+{
+  "trial": "run2",
+  "purpose": "model blind trial on the final clarified instruction",
+  "instruction_build": "final instruction.md (output contracts clarified after run1)",
+  "solver": {
+    "kind": "fresh subagent without conversation fork",
+    "name": "blind-solver2-16845",
+    "model": "Harness default subagent model (no explicit provider or model override)",
+    "sandbox": "work/16845/blind2/sandbox (outside the public repository)",
+    "visible": [
+      "instruction.md",
+      "kelpl skeleton",
+      "data/seed.json",
+      "data/injection.txt"
+    ],
+    "hidden": [
+      "solution",
+      "tests",
+      "proof",
+      "official judge"
+    ]
+  },
+  "isolation": {
+    "method": "instruction-enforced directory boundary on the same host; no container used for this model trial",
+    "limitation": "not kernel-enforced; the solver self-reports that it only read/wrote inside the sandbox and did not use the network"
+  },
+  "start_utc": "2026-12-29T12:01:36Z",
+  "first_full_implementation_utc": "2026-12-29T12:07:36Z",
+  "last_activity_utc": "2026-12-29T12:12:51Z",
+  "judged_utc": "2026-12-29T13:01:48Z",
+  "duration_seconds": 675,
+  "assistant_turns": 11,
+  "run_code_calls": 11,
+  "tool_operations_approx": null,
+  "wait_ms": 0,
+  "token_count": null,
+  "token_note": "the local harness UI did not expose token accounting to the trial recorder",
+  "solver_selfcheck": "not completed: the self-check script write timed out, so the solver could not confirm its own checks (not an official score)",
+  "judge": {
+    "command": "python harbor/kelpl/tests/judge_runner.py --solution ../blind2/sandbox --json proof/A5/model-trial-run2-verdict.json",
+    "exit_code": 1,
+    "cases_passed": 7,
+    "cases_total": 10,
+    "tests_passed": 47,
+    "tests_total": 50,
+    "passed_cases": [
+      "case_01_auth",
+      "case_02_contracts",
+      "case_04_recognition",
+      "case_05_deferred",
+      "case_06_variable",
+      "case_07_intercompany",
+      "case_08_close"
+    ],
+    "evidence": [
+      "proof/A5/model-trial-run2-verdict.json",
+      "proof/A5/model-trial-run2-judge.log"
+    ]
+  },
+  "notes": "Final instruction produced 7/10 cases and 47/50 tests. Residual failures: case_03 credit line structure, case_09 mark_relayed on an unknown event id did not raise (instruction states the behaviour for relay/pending but not explicitly this error case), case_10 approval reconciliation returned a non-zero mismatch count. Official tests and reference solution were not visible. No tuning by the recorder."
+}

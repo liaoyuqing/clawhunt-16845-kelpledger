@@ -1,0 +1,9 @@
+node=m03 title=合同版本与交易价分摊
+command=C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe E:\AI接单\Clawhunt-3\delivery\work\16845\kelpledger\harbor\kelpl\tests\judge_runner.py --solution E:\AI接单\Clawhunt-3\delivery\work\16845\kelpledger\harbor\kelpl\solution --case case_02_contracts
+started_utc=2026-12-29T12:05:12Z elapsed_ms=449.4
+exit_code=0 passed=true
+--- stdout ---
+CASE case_02_contracts PASS tests=5 failures=0 errors=0
+SUMMARY cases=1 passed=1/1 tests=5/5
+--- stderr ---
+

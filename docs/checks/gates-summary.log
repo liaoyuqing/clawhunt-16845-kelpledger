@@ -1,0 +1,7 @@
+packenv EXIT=0 elapsed_ms=16915.4
+trialbyfire EXIT=0 elapsed_ms=12741.4
+sabotage EXIT=0 elapsed_ms=172591.7
+maplan EXIT=0 elapsed_ms=7852.2
+wargame EXIT=0 elapsed_ms=23462.0
+verify_trace EXIT=0 elapsed_ms=373.5
+licensecheck EXIT=0 elapsed_ms=729.8

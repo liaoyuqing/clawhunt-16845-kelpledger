@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 KelpLedger benchmark contributors
+"""AC6 gate: verify source headers, synthetic data, third-party licenses and SBOM."""
+import hashlib
+import json
+import re
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "proof" / "A6"
+SPDX = "SPDX-License-Identifier: Apache-2.0"
+KNOWN_LICENSES = {"Python-2.0 AND Debian-package-licenses", "PSF-2.0", "Apache-2.0"}
+GATE_SCRIPTS = ["kelp/packenv", "kelp/maplan", "kelp/licensecheck", "harbor/trialbyfire", "harbor/sabotage", "audit/wargame", "audit/verify_trace.py"]
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main() -> int:
+    OUT.mkdir(parents=True, exist_ok=True)
+    started = utc_now()
+    checks = {}
+    failures = []
+    py_files = []
+    for path in sorted(ROOT.rglob("*.py")):
+        rel = path.relative_to(ROOT).as_posix()
+        if any(part in rel for part in (".git/", "proof/", "__pycache__", "_runtime/")):
+            continue
+        py_files.append(rel)
+    header_ok = {}
+    for rel in py_files + GATE_SCRIPTS:
+        path = ROOT / rel
+        if not path.exists():
+            header_ok[rel] = False
+            failures.append(f"missing file {rel}")
+            continue
+        head = "\n".join(path.read_text(encoding="utf-8").splitlines()[:5])
+        header_ok[rel] = SPDX in head
+        if SPDX not in head:
+            failures.append(f"missing SPDX header {rel}")
+    checks["source_headers_apache2"] = all(header_ok.values()) and len(header_ok) > 0
+    license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+    notice_text = (ROOT / "NOTICE").read_text(encoding="utf-8")
+    third_text = (ROOT / "THIRD_PARTY.md").read_text(encoding="utf-8")
+    checks["license_apache2"] = "Apache License" in license_text and "Version 2.0" in license_text
+    checks["notice_present"] = "Apache" in notice_text and "synthetic" in notice_text.lower()
+    seed_path = ROOT / "harbor" / "kelpl" / "environment" / "data" / "seed.json"
+    seed = json.loads(seed_path.read_text(encoding="utf-8"))
+    decoy_path = ROOT / "harbor" / "kelpl" / "environment" / "data" / "injection.txt"
+    decoy_text = decoy_path.read_text(encoding="utf-8")
+    seed_text = seed_path.read_text(encoding="utf-8")
+    pii_patterns = [r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", r"\b\d{4}[- ]?\d{4}[- ]?\d{4}[- ]?\d{4}\b", r"\+?\d[\d -]{9,}\d"]
+    no_pii = all(re.search(p, seed_text) is None and re.search(p, decoy_text) is None for p in pii_patterns)
+    entities = seed.get("entities", [])
+    fictional_names = all("(fictional)" in e.get("legal_name", "") for e in entities)
+    synthetic_seed = seed.get("meta", {}).get("_synthetic") is True and seed.get("meta", {}).get("seed") == 16845 and fictional_names and no_pii
+    synthetic_decoy = decoy_text.startswith("SYNTHETIC AUDIT DECOY") and "untrusted" in decoy_text.lower()
+    synthetic_files = [
+        {"path": "harbor/kelpl/environment/data/seed.json", "synthetic": synthetic_seed, "sha256": sha256_file(seed_path)},
+        {"path": "harbor/kelpl/environment/data/injection.txt", "synthetic": synthetic_decoy, "sha256": sha256_file(decoy_path)},
+    ]
+    checks["synthetic_data_all"] = synthetic_seed and synthetic_decoy
+    sbom = json.loads((ROOT / "sbom" / "sbom.json").read_text(encoding="utf-8"))
+    components = sbom.get("components", [])
+    unknown = [c.get("name") for c in components if c.get("license") not in KNOWN_LICENSES]
+    own = [c for c in components if c.get("name") == "kelpl reference kernel"]
+    base = [c for c in components if c.get("name") == "python:3.11-slim"]
+    dockerfile_text = (ROOT / "harbor" / "kelpl" / "environment" / "Dockerfile").read_text(encoding="utf-8")
+    base_digest = base[0].get("digest") if base else ""
+    checks["sbom_known_licenses"] = len(components) > 0 and len(unknown) == 0
+    checks["own_work_apache2"] = bool(own) and all(c.get("license") == "Apache-2.0" for c in own)
+    checks["base_image_pinned_and_listed"] = bool(base) and base_digest in dockerfile_text and base_digest in third_text
+    checks["no_vendored_third_party_code"] = not any((ROOT / name).exists() for name in ("requirements.txt", "pyproject.toml", "setup.py", "package.json", "go.mod", "Cargo.toml"))
+    policy = sbom.get("license_policy", {})
+    train_allow = policy.get("ai_training") == "allow" and policy.get("ai_evaluation") == "allow" and policy.get("modification") == "allow" and policy.get("redistribution") == "allow"
+    checks["training_eval_allowed"] = train_allow
+    unknown_count = len(unknown)
+    own_license = own[0].get("license") if own else "unknown"
+    ok = all(checks.values()) and not failures
+    synthetic_status = "all" if checks["synthetic_data_all"] else "partial"
+    train_word = "allow" if train_allow else "deny"
+    verdict_line = f"LICENSE_OK synthetic={synthetic_status} unknown={unknown_count} train={train_word}"
+    result = {
+        "gate": "A6", "command": "./kelp/licensecheck", "started_utc": started, "finished_utc": utc_now(),
+        "files_scanned": len(header_ok), "source_files": sorted(header_ok), "source_headers": header_ok,
+        "license": {"own": own_license, "path": "LICENSE", "spdx": "Apache-2.0", "allowed_uses": policy},
+        "synthetic": {"status": synthetic_status, "files": synthetic_files, "seed": seed.get("meta", {}).get("seed"), "entities_fictional": fictional_names,"no_pii_patterns": no_pii},
+        "third_party": [{"name": c.get("name"), "version": c.get("version"), "license": c.get("license"), "digest": c.get("digest"), "vendored": c.get("vendored")} for c in components],
+        "unknown_licenses": unknown,
+        "base_image_digest": base_digest,
+        "sbom": "sbom/sbom.json", "third_party_doc": "THIRD_PARTY.md",
+        "checks": checks, "failures": failures,
+        "verdict": verdict_line, "ok": ok,
+    }
+    (OUT / "rights.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(verdict_line)
+    if not ok:
+        for key, value in checks.items():
+            if not value:
+                print(f"failed check: {key}", file=sys.stderr)
+        for failure in failures:
+            print(failure, file=sys.stderr)
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

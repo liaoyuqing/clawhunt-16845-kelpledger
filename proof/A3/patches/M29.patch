@@ -1,0 +1,11 @@
+--- a/kelpl/outbox.py
++++ b/kelpl/outbox.py
+@@ -111,7 +111,7 @@
+             event_id = event.get("event_id") if isinstance(event, dict) else None
+             if not isinstance(event_id, str) or not event_id:
+                 raise KelpError("E_VALIDATION", "event_id is required", 422)
+-            if event_id not in self._processed:
++            if True:
+                 self.handler(copy.deepcopy(event))
+                 self._processed.add(event_id)
+                 self.calls.append(event_id)

@@ -1,0 +1,319 @@
+{
+  "total_defined": 34,
+  "valid": 34,
+  "killed": 34,
+  "alive": 0,
+  "hang": 0,
+  "invalid": 0,
+  "started_utc": "2026-12-29T12:02:19Z",
+  "finished_utc": "2026-12-29T12:05:10Z",
+  "duration_ms": 171692.7,
+  "mutants": [
+    {
+      "id": "M01",
+      "domain": "auth",
+      "file": "auth.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_01_auth",
+      "elapsed_ms": 9131.8
+    },
+    {
+      "id": "M02",
+      "domain": "auth",
+      "file": "auth.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_01_auth",
+      "elapsed_ms": 8144.2
+    },
+    {
+      "id": "M03",
+      "domain": "auth",
+      "file": "auth.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_01_auth",
+      "elapsed_ms": 6351.9
+    },
+    {
+      "id": "M04",
+      "domain": "auth",
+      "file": "auth.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_01_auth",
+      "elapsed_ms": 9905.6
+    },
+    {
+      "id": "M05",
+      "domain": "contract",
+      "file": "contractd.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_02_contracts",
+      "elapsed_ms": 6983.8
+    },
+    {
+      "id": "M06",
+      "domain": "contract",
+      "file": "contractd.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_02_contracts",
+      "elapsed_ms": 9424.1
+    },
+    {
+      "id": "M07",
+      "domain": "contract",
+      "file": "contractd.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_02_contracts",
+      "elapsed_ms": 5299.5
+    },
+    {
+      "id": "M08",
+      "domain": "contract",
+      "file": "contractd.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_02_contracts",
+      "elapsed_ms": 4950.5
+    },
+    {
+      "id": "M09",
+      "domain": "billing",
+      "file": "billing.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_03_billing",
+      "elapsed_ms": 4431.2
+    },
+    {
+      "id": "M10",
+      "domain": "billing",
+      "file": "billing.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_03_billing",
+      "elapsed_ms": 5330.6
+    },
+    {
+      "id": "M11",
+      "domain": "billing",
+      "file": "billing.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_03_billing",
+      "elapsed_ms": 4278.3
+    },
+    {
+      "id": "M12",
+      "domain": "billing",
+      "file": "billing.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_03_billing",
+      "elapsed_ms": 3158.7
+    },
+    {
+      "id": "M13",
+      "domain": "recognition",
+      "file": "earnd.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_04_recognition",
+      "elapsed_ms": 2915.5
+    },
+    {
+      "id": "M14",
+      "domain": "recognition",
+      "file": "earnd.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_04_recognition",
+      "elapsed_ms": 3757.3
+    },
+    {
+      "id": "M15",
+      "domain": "recognition",
+      "file": "earnd.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_04_recognition",
+      "elapsed_ms": 3578.3
+    },
+    {
+      "id": "M16",
+      "domain": "recognition",
+      "file": "earnd.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_04_recognition",
+      "elapsed_ms": 2858.3
+    },
+    {
+      "id": "M17",
+      "domain": "deferred",
+      "file": "earnd.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_05_deferred",
+      "elapsed_ms": 2776.4
+    },
+    {
+      "id": "M18",
+      "domain": "deferred",
+      "file": "earnd.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_05_deferred",
+      "elapsed_ms": 3781.9
+    },
+    {
+      "id": "M19",
+      "domain": "variable",
+      "file": "earnd.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_06_variable",
+      "elapsed_ms": 3164.5
+    },
+    {
+      "id": "M20",
+      "domain": "variable",
+      "file": "earnd.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_06_variable",
+      "elapsed_ms": 3308.5
+    },
+    {
+      "id": "M21",
+      "domain": "variable",
+      "file": "earnd.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_06_variable",
+      "elapsed_ms": 3161.2
+    },
+    {
+      "id": "M22",
+      "domain": "intercompany",
+      "file": "closed.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_07_intercompany",
+      "elapsed_ms": 2785.1
+    },
+    {
+      "id": "M23",
+      "domain": "intercompany",
+      "file": "closed.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_07_intercompany",
+      "elapsed_ms": 2746.4
+    },
+    {
+      "id": "M24",
+      "domain": "intercompany",
+      "file": "closed.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_07_intercompany",
+      "elapsed_ms": 2469.2
+    },
+    {
+      "id": "M25",
+      "domain": "intercompany",
+      "file": "closed.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_07_intercompany",
+      "elapsed_ms": 2820.3
+    },
+    {
+      "id": "M26",
+      "domain": "close",
+      "file": "closed.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_08_close",
+      "elapsed_ms": 3012.1
+    },
+    {
+      "id": "M27",
+      "domain": "close",
+      "file": "closed.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_08_close",
+      "elapsed_ms": 2101.8
+    },
+    {
+      "id": "M28",
+      "domain": "close",
+      "file": "closed.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_08_close",
+      "elapsed_ms": 2651.5
+    },
+    {
+      "id": "M29",
+      "domain": "outbox",
+      "file": "outbox.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_09_outbox",
+      "elapsed_ms": 2212.5
+    },
+    {
+      "id": "M30",
+      "domain": "outbox",
+      "file": "outbox.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_09_outbox",
+      "elapsed_ms": 3095.8
+    },
+    {
+      "id": "M31",
+      "domain": "migration",
+      "file": "migration.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_10_migration",
+      "elapsed_ms": 2438.7
+    },
+    {
+      "id": "M32",
+      "domain": "migration",
+      "file": "migration.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_10_migration",
+      "elapsed_ms": 2754.5
+    },
+    {
+      "id": "M33",
+      "domain": "migration",
+      "file": "migration.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_10_migration",
+      "elapsed_ms": 2221.2
+    },
+    {
+      "id": "M34",
+      "domain": "migration",
+      "file": "migration.py",
+      "status": "killed",
+      "exit_code": 1,
+      "first_failed_case": "case_10_migration",
+      "elapsed_ms": 2712.0
+    }
+  ]
+}

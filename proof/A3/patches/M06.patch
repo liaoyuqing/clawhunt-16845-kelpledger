@@ -1,0 +1,11 @@
+--- a/kelpl/contractd.py
++++ b/kelpl/contractd.py
+@@ -143,7 +143,7 @@
+         residual_to = None
+         amounts = {o.obligation_id: floors[o.obligation_id] for o in cv.obligations}
+         if residual:
+-            residual_to = sorted(cv.obligations, key=lambda o: (-floors[o.obligation_id], o.obligation_id))[0].obligation_id
++            residual_to = sorted(cv.obligations, key=lambda o: (-floors[o.obligation_id], o.obligation_id), reverse=True)[0].obligation_id
+             amounts[residual_to] += residual
+         return {
+             "version": cv.version,

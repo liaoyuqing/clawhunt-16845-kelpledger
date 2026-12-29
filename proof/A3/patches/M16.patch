@@ -1,0 +1,11 @@
+--- a/kelpl/earnd.py
++++ b/kelpl/earnd.py
+@@ -113,7 +113,7 @@
+             else:
+                 target = 0
+             prev = prior.get(oid, 0)
+-            entries[oid] = target - prev
++            entries[oid] = max(0, target - prev)
+             cumulative[oid] = target
+         result = {
+             "period": period,

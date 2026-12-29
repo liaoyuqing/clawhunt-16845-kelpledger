@@ -1,0 +1,11 @@
+--- a/kelpl/contractd.py
++++ b/kelpl/contractd.py
+@@ -138,7 +138,7 @@
+     def allocation_detail(self, entity_id, contract_id, as_of: str) -> dict:
+         cv = self.version_at(entity_id, contract_id, as_of)
+         total_ssp = sum(o.ssp for o in cv.obligations)
+-        floors = {o.obligation_id: cv.transaction_price * o.ssp // total_ssp for o in cv.obligations}
++        floors = {o.obligation_id: cv.transaction_price * o.ssp // total_ssp + 1 for o in cv.obligations}
+         residual = cv.transaction_price - sum(floors.values())
+         residual_to = None
+         amounts = {o.obligation_id: floors[o.obligation_id] for o in cv.obligations}

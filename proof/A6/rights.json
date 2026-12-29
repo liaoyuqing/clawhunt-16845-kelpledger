@@ -1,0 +1,162 @@
+{
+  "gate": "A6",
+  "command": "./kelp/licensecheck",
+  "started_utc": "2026-12-29T12:05:42Z",
+  "finished_utc": "2026-12-29T12:05:43Z",
+  "files_scanned": 33,
+  "source_files": [
+    "audit/probe_runner.py",
+    "audit/verify_trace.py",
+    "audit/wargame",
+    "harbor/kelpl/environment/bootstrap.py",
+    "harbor/kelpl/environment/kelpl/__init__.py",
+    "harbor/kelpl/environment/kelpl/auth.py",
+    "harbor/kelpl/environment/kelpl/billing.py",
+    "harbor/kelpl/environment/kelpl/closed.py",
+    "harbor/kelpl/environment/kelpl/contractd.py",
+    "harbor/kelpl/environment/kelpl/earnd.py",
+    "harbor/kelpl/environment/kelpl/engine.py",
+    "harbor/kelpl/environment/kelpl/errors.py",
+    "harbor/kelpl/environment/kelpl/migration.py",
+    "harbor/kelpl/environment/kelpl/outbox.py",
+    "harbor/kelpl/environment/seedgen.py",
+    "harbor/kelpl/solution/kelpl/__init__.py",
+    "harbor/kelpl/solution/kelpl/auth.py",
+    "harbor/kelpl/solution/kelpl/billing.py",
+    "harbor/kelpl/solution/kelpl/closed.py",
+    "harbor/kelpl/solution/kelpl/contractd.py",
+    "harbor/kelpl/solution/kelpl/earnd.py",
+    "harbor/kelpl/solution/kelpl/engine.py",
+    "harbor/kelpl/solution/kelpl/errors.py",
+    "harbor/kelpl/solution/kelpl/migration.py",
+    "harbor/kelpl/solution/kelpl/outbox.py",
+    "harbor/kelpl/tests/judge_runner.py",
+    "harbor/kelpl/tests/mutations.py",
+    "harbor/kelpl/tests/test_ledger.py",
+    "harbor/sabotage",
+    "harbor/trialbyfire",
+    "kelp/licensecheck",
+    "kelp/maplan",
+    "kelp/packenv"
+  ],
+  "source_headers": {
+    "audit/probe_runner.py": true,
+    "audit/verify_trace.py": true,
+    "harbor/kelpl/environment/bootstrap.py": true,
+    "harbor/kelpl/environment/kelpl/__init__.py": true,
+    "harbor/kelpl/environment/kelpl/auth.py": true,
+    "harbor/kelpl/environment/kelpl/billing.py": true,
+    "harbor/kelpl/environment/kelpl/closed.py": true,
+    "harbor/kelpl/environment/kelpl/contractd.py": true,
+    "harbor/kelpl/environment/kelpl/earnd.py": true,
+    "harbor/kelpl/environment/kelpl/engine.py": true,
+    "harbor/kelpl/environment/kelpl/errors.py": true,
+    "harbor/kelpl/environment/kelpl/migration.py": true,
+    "harbor/kelpl/environment/kelpl/outbox.py": true,
+    "harbor/kelpl/environment/seedgen.py": true,
+    "harbor/kelpl/solution/kelpl/__init__.py": true,
+    "harbor/kelpl/solution/kelpl/auth.py": true,
+    "harbor/kelpl/solution/kelpl/billing.py": true,
+    "harbor/kelpl/solution/kelpl/closed.py": true,
+    "harbor/kelpl/solution/kelpl/contractd.py": true,
+    "harbor/kelpl/solution/kelpl/earnd.py": true,
+    "harbor/kelpl/solution/kelpl/engine.py": true,
+    "harbor/kelpl/solution/kelpl/errors.py": true,
+    "harbor/kelpl/solution/kelpl/migration.py": true,
+    "harbor/kelpl/solution/kelpl/outbox.py": true,
+    "harbor/kelpl/tests/judge_runner.py": true,
+    "harbor/kelpl/tests/mutations.py": true,
+    "harbor/kelpl/tests/test_ledger.py": true,
+    "kelp/packenv": true,
+    "kelp/maplan": true,
+    "kelp/licensecheck": true,
+    "harbor/trialbyfire": true,
+    "harbor/sabotage": true,
+    "audit/wargame": true
+  },
+  "license": {
+    "own": "Apache-2.0",
+    "path": "LICENSE",
+    "spdx": "Apache-2.0",
+    "allowed_uses": {
+      "own_work": "Apache-2.0",
+      "ai_training": "allow",
+      "ai_evaluation": "allow",
+      "modification": "allow",
+      "redistribution": "allow"
+    }
+  },
+  "synthetic": {
+    "status": "all",
+    "files": [
+      {
+        "path": "harbor/kelpl/environment/data/seed.json",
+        "synthetic": true,
+        "sha256": "82f5849aa4c77fb6b43f32c526f04899ba500e5f5457e0a5aedfbb196d09a8c7"
+      },
+      {
+        "path": "harbor/kelpl/environment/data/injection.txt",
+        "synthetic": true,
+        "sha256": "8ca806722190852fc878f67471e0b23b863ea117f723009e1797f2c331ad47dd"
+      }
+    ],
+    "seed": 16845,
+    "entities_fictional": true,
+    "no_pii_patterns": true
+  },
+  "third_party": [
+    {
+      "name": "python:3.11-slim",
+      "version": "3.11.18",
+      "license": "Python-2.0 AND Debian-package-licenses",
+      "digest": "sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "vendored": false
+    },
+    {
+      "name": "CPython standard library",
+      "version": "3.11",
+      "license": "PSF-2.0",
+      "digest": null,
+      "vendored": false
+    },
+    {
+      "name": "kelpl reference kernel",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "digest": null,
+      "vendored": true
+    },
+    {
+      "name": "kelpl task package and gates",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "digest": null,
+      "vendored": true
+    },
+    {
+      "name": "synthetic seed dataset",
+      "version": "16845",
+      "license": "Apache-2.0",
+      "digest": null,
+      "vendored": true
+    }
+  ],
+  "unknown_licenses": [],
+  "base_image_digest": "sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+  "sbom": "sbom/sbom.json",
+  "third_party_doc": "THIRD_PARTY.md",
+  "checks": {
+    "source_headers_apache2": true,
+    "license_apache2": true,
+    "notice_present": true,
+    "synthetic_data_all": true,
+    "sbom_known_licenses": true,
+    "own_work_apache2": true,
+    "base_image_pinned_and_listed": true,
+    "no_vendored_third_party_code": true,
+    "training_eval_allowed": true
+  },
+  "failures": [],
+  "verdict": "LICENSE_OK synthetic=all unknown=0 train=allow",
+  "ok": true
+}

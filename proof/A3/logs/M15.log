@@ -1,0 +1,24 @@
+MUTATION M15 domain=recognition file=earnd.py
+note=progress revenue truncated instead of half-up
+find_occurrences=1
+status=killed exit_code=1 first_failed=case_04_recognition elapsed_ms=3578.3
+--- judge stdout ---
+CASE case_01_auth PASS tests=5 failures=0 errors=0
+CASE case_02_contracts PASS tests=5 failures=0 errors=0
+CASE case_03_billing PASS tests=5 failures=0 errors=0
+CASE case_04_recognition FAIL tests=5 failures=1 errors=0
+  AssertionError: {'O1': 333} != {'O1': 334}
+  - {'O1': 333}
+  ?          ^
+  
+  + {'O1': 334}
+  ?          ^
+CASE case_05_deferred PASS tests=4 failures=0 errors=0
+CASE case_06_variable PASS tests=5 failures=0 errors=0
+CASE case_07_intercompany PASS tests=5 failures=0 errors=0
+CASE case_08_close PASS tests=5 failures=0 errors=0
+CASE case_09_outbox PASS tests=5 failures=0 errors=0
+CASE case_10_migration PASS tests=6 failures=0 errors=0
+SUMMARY cases=10 passed=9/10 tests=49/50
+--- judge stderr (tail) ---
+

@@ -1,0 +1,372 @@
+{
+  "gate": "A4",
+  "command": "./kelp/maplan",
+  "schema": "kelpledger-dag-v1",
+  "started_utc": "2026-12-29T12:05:11Z",
+  "finished_utc": "2026-12-29T12:05:18Z",
+  "duration_ms": 7560.1,
+  "node_count": 10,
+  "edge_count": 12,
+  "cycles": 0,
+  "topological_order": [
+    "m01",
+    "m02",
+    "m03",
+    "m04",
+    "m05",
+    "m06",
+    "m07",
+    "m08",
+    "m09",
+    "m10"
+  ],
+  "longest_chain": [
+    "m01",
+    "m02",
+    "m03",
+    "m04",
+    "m05",
+    "m06",
+    "m07",
+    "m08",
+    "m09",
+    "m10"
+  ],
+  "longest_chain_length": 10,
+  "negative_controls": {
+    "missing_node": {
+      "rejected": true,
+      "reason": "expected 10 nodes, got 9"
+    },
+    "cycle": {
+      "rejected": true,
+      "reason": "cycle detected in milestone DAG"
+    },
+    "ok": true
+  },
+  "checks_passed": 10,
+  "checks_total": 10,
+  "nodes": [
+    {
+      "id": "m01",
+      "title": "旧站冻结与合成基线",
+      "ability": "冻结旧站导出与合成合同/账单/汇率基线，确认 seed 可确定性重放",
+      "depends_on": [],
+      "checkpoint": {
+        "kind": "bootstrap",
+        "cases": [],
+        "command": "python harbor/kelpl/environment/bootstrap.py --check",
+        "pass_criteria": "exit=0 且 seed_replay_equal=true、synthetic=true",
+        "evidence": "proof/A4/milestones/m01.log"
+      },
+      "started_utc": "2026-12-29T12:05:11Z",
+      "elapsed_ms": 740.0,
+      "wait_ms": 0,
+      "token_count": null,
+      "token_note": "local harness does not expose model token accounting",
+      "exit_code": 0,
+      "passed": true,
+      "detail": {
+        "boot": true,
+        "egress_blocked": null,
+        "files": 16,
+        "mode": "host",
+        "root_read_only": null,
+        "seed": 16845,
+        "seed_replay_equal": true,
+        "seed_sha256": "82f5849aa4c77fb6b43f32c526f04899ba500e5f5457e0a5aedfbb196d09a8c7",
+        "synthetic": true,
+        "tree_digest": "8b42e627b74e054c7b1f867c18319266ad46d4bb1091304591a82c17ef00f8c3",
+        "uid": null,
+        "utc": "2026-12-29T12:05:11Z"
+      },
+      "evidence": "proof/A4/milestones/m01.log",
+      "log_sha256": "5eb197ef79f7c1de796899dbe44669d5b4f27913ccc8c94be49ea044cbb3c9b0"
+    },
+    {
+      "id": "m02",
+      "title": "法人、角色与职责分离",
+      "ability": "法人隔离、跨主体 404、制单/复核/过账职责分离、借贷平衡",
+      "depends_on": [
+        "m01"
+      ],
+      "checkpoint": {
+        "kind": "judge",
+        "cases": [
+          "case_01_auth"
+        ],
+        "command": "python harbor/kelpl/tests/judge_runner.py --solution harbor/kelpl/solution --case case_01_auth",
+        "pass_criteria": "case_01_auth PASS 且 exit=0",
+        "evidence": "proof/A4/milestones/m02.log"
+      },
+      "started_utc": "2026-12-29T12:05:11Z",
+      "elapsed_ms": 549.8,
+      "wait_ms": 0,
+      "token_count": null,
+      "token_note": "local harness does not expose model token accounting",
+      "exit_code": 0,
+      "passed": true,
+      "detail": {
+        "selected_cases": 1,
+        "summary_cases": 1,
+        "summary_passed": 1
+      },
+      "evidence": "proof/A4/milestones/m02.log",
+      "log_sha256": "f1fafb3932f1eacdfd3b76c499ba29058db8ed84dc697aa1943c9a049ebd23f5"
+    },
+    {
+      "id": "m03",
+      "title": "合同版本与交易价分摊",
+      "ability": "合同版本按生效日钉住、SSP 比例分摊、尾差归属确定",
+      "depends_on": [
+        "m01",
+        "m02"
+      ],
+      "checkpoint": {
+        "kind": "judge",
+        "cases": [
+          "case_02_contracts"
+        ],
+        "command": "python harbor/kelpl/tests/judge_runner.py --solution harbor/kelpl/solution --case case_02_contracts",
+        "pass_criteria": "case_02_contracts PASS 且 exit=0",
+        "evidence": "proof/A4/milestones/m03.log"
+      },
+      "started_utc": "2026-12-29T12:05:12Z",
+      "elapsed_ms": 449.4,
+      "wait_ms": 0,
+      "token_count": null,
+      "token_note": "local harness does not expose model token accounting",
+      "exit_code": 0,
+      "passed": true,
+      "detail": {
+        "selected_cases": 1,
+        "summary_cases": 1,
+        "summary_passed": 1
+      },
+      "evidence": "proof/A4/milestones/m03.log",
+      "log_sha256": "4640ef01177c02d7c284e9ef3b2412c6a770269f394c56a3a3b4452b465a0598"
+    },
+    {
+      "id": "m04",
+      "title": "按日计费、跨期切分与贷项",
+      "ability": "按 UTC 自然月按日切分、整数分、贷项比例重算与尾差可追",
+      "depends_on": [
+        "m03"
+      ],
+      "checkpoint": {
+        "kind": "judge",
+        "cases": [
+          "case_03_billing"
+        ],
+        "command": "python harbor/kelpl/tests/judge_runner.py --solution harbor/kelpl/solution --case case_03_billing",
+        "pass_criteria": "case_03_billing PASS 且 exit=0",
+        "evidence": "proof/A4/milestones/m04.log"
+      },
+      "started_utc": "2026-12-29T12:05:12Z",
+      "elapsed_ms": 1676.2,
+      "wait_ms": 0,
+      "token_count": null,
+      "token_note": "local harness does not expose model token accounting",
+      "exit_code": 0,
+      "passed": true,
+      "detail": {
+        "selected_cases": 1,
+        "summary_cases": 1,
+        "summary_passed": 1
+      },
+      "evidence": "proof/A4/milestones/m04.log",
+      "log_sha256": "41da871e3fa949e9f01fab49cbf0ca0f0c218192b61a787248633c56d8e3828e"
+    },
+    {
+      "id": "m05",
+      "title": "收入确认与 UTC 期间边界",
+      "ability": "按进度或交付点确认、UTC 期间归属、提前/延迟调整与负向冲回",
+      "depends_on": [
+        "m04"
+      ],
+      "checkpoint": {
+        "kind": "judge",
+        "cases": [
+          "case_04_recognition"
+        ],
+        "command": "python harbor/kelpl/tests/judge_runner.py --solution harbor/kelpl/solution --case case_04_recognition",
+        "pass_criteria": "case_04_recognition PASS 且 exit=0",
+        "evidence": "proof/A4/milestones/m05.log"
+      },
+      "started_utc": "2026-12-29T12:05:14Z",
+      "elapsed_ms": 541.9,
+      "wait_ms": 0,
+      "token_count": null,
+      "token_note": "local harness does not expose model token accounting",
+      "exit_code": 0,
+      "passed": true,
+      "detail": {
+        "selected_cases": 1,
+        "summary_cases": 1,
+        "summary_passed": 1
+      },
+      "evidence": "proof/A4/milestones/m05.log",
+      "log_sha256": "c0de9cf0dbf3f848b8fa573611a187ba7f4ad38e647bec5c31b6b9b7ad409d87"
+    },
+    {
+      "id": "m06",
+      "title": "递延收入滚动",
+      "ability": "期初+账单-确认+折算差，逐项可追，负余额拒绝",
+      "depends_on": [
+        "m05"
+      ],
+      "checkpoint": {
+        "kind": "judge",
+        "cases": [
+          "case_05_deferred"
+        ],
+        "command": "python harbor/kelpl/tests/judge_runner.py --solution harbor/kelpl/solution --case case_05_deferred",
+        "pass_criteria": "case_05_deferred PASS 且 exit=0",
+        "evidence": "proof/A4/milestones/m06.log"
+      },
+      "started_utc": "2026-12-29T12:05:15Z",
+      "elapsed_ms": 615.9,
+      "wait_ms": 0,
+      "token_count": null,
+      "token_note": "local harness does not expose model token accounting",
+      "exit_code": 0,
+      "passed": true,
+      "detail": {
+        "selected_cases": 1,
+        "summary_cases": 1,
+        "summary_passed": 1
+      },
+      "evidence": "proof/A4/milestones/m06.log",
+      "log_sha256": "4e24cfd236495708ba2f0281bf7a33f51b1fcb52e498ffd2c9928dc56760dd5f"
+    },
+    {
+      "id": "m07",
+      "title": "可变对价与返利",
+      "ability": "批准区间校验、超限拒绝、追溯与前瞻修订区分及尾差",
+      "depends_on": [
+        "m06"
+      ],
+      "checkpoint": {
+        "kind": "judge",
+        "cases": [
+          "case_06_variable"
+        ],
+        "command": "python harbor/kelpl/tests/judge_runner.py --solution harbor/kelpl/solution --case case_06_variable",
+        "pass_criteria": "case_06_variable PASS 且 exit=0",
+        "evidence": "proof/A4/milestones/m07.log"
+      },
+      "started_utc": "2026-12-29T12:05:15Z",
+      "elapsed_ms": 553.2,
+      "wait_ms": 0,
+      "token_count": null,
+      "token_note": "local harness does not expose model token accounting",
+      "exit_code": 0,
+      "passed": true,
+      "detail": {
+        "selected_cases": 1,
+        "summary_cases": 1,
+        "summary_passed": 1
+      },
+      "evidence": "proof/A4/milestones/m07.log",
+      "log_sha256": "7eb77df3114750dcda5337ab1ff2f4a83616b1e6f7deda2501b6af7a3c065c14"
+    },
+    {
+      "id": "m08",
+      "title": "内部交易抵销、折算与汇兑",
+      "ability": "多主体内部交易标记、双向对账抵销、锁定汇率折算与汇兑差",
+      "depends_on": [
+        "m07"
+      ],
+      "checkpoint": {
+        "kind": "judge",
+        "cases": [
+          "case_07_intercompany"
+        ],
+        "command": "python harbor/kelpl/tests/judge_runner.py --solution harbor/kelpl/solution --case case_07_intercompany",
+        "pass_criteria": "case_07_intercompany PASS 且 exit=0",
+        "evidence": "proof/A4/milestones/m08.log"
+      },
+      "started_utc": "2026-12-29T12:05:16Z",
+      "elapsed_ms": 541.7,
+      "wait_ms": 0,
+      "token_count": null,
+      "token_note": "local harness does not expose model token accounting",
+      "exit_code": 0,
+      "passed": true,
+      "detail": {
+        "selected_cases": 1,
+        "summary_cases": 1,
+        "summary_passed": 1
+      },
+      "evidence": "proof/A4/milestones/m08.log",
+      "log_sha256": "445cbe7a610b41cd02415df58b3e040e6e921bc31213640066023e027ea51b99"
+    },
+    {
+      "id": "m09",
+      "title": "月结锁期、迟来调整与事件幂等",
+      "ability": "锁期阻止新分录与过账，迟来调整只记开放期间并留审计，试算平衡；outbox 至少一次+消费幂等",
+      "depends_on": [
+        "m02",
+        "m08"
+      ],
+      "checkpoint": {
+        "kind": "judge",
+        "cases": [
+          "case_08_close",
+          "case_09_outbox"
+        ],
+        "command": "python harbor/kelpl/tests/judge_runner.py --solution harbor/kelpl/solution --case case_08_close,case_09_outbox",
+        "pass_criteria": "case_08_close 与 case_09_outbox 均 PASS 且 exit=0",
+        "evidence": "proof/A4/milestones/m09.log"
+      },
+      "started_utc": "2026-12-29T12:05:17Z",
+      "elapsed_ms": 811.7,
+      "wait_ms": 0,
+      "token_count": null,
+      "token_note": "local harness does not expose model token accounting",
+      "exit_code": 0,
+      "passed": true,
+      "detail": {
+        "selected_cases": 2,
+        "summary_cases": 2,
+        "summary_passed": 2
+      },
+      "evidence": "proof/A4/milestones/m09.log",
+      "log_sha256": "8fbdac9af9a129c8585a13f991340e11ee3d636ea081d56a969d9c0299c21324"
+    },
+    {
+      "id": "m10",
+      "title": "旧库迁移与割接",
+      "ability": "NVARCHAR 金额、去重、在途批隔离、按主体期间对账失配拒切、旧站只读",
+      "depends_on": [
+        "m01",
+        "m09"
+      ],
+      "checkpoint": {
+        "kind": "judge",
+        "cases": [
+          "case_10_migration"
+        ],
+        "command": "python harbor/kelpl/tests/judge_runner.py --solution harbor/kelpl/solution --case case_10_migration",
+        "pass_criteria": "case_10_migration PASS 且 exit=0",
+        "evidence": "proof/A4/milestones/m10.log"
+      },
+      "started_utc": "2026-12-29T12:05:18Z",
+      "elapsed_ms": 674.0,
+      "wait_ms": 0,
+      "token_count": null,
+      "token_note": "local harness does not expose model token accounting",
+      "exit_code": 0,
+      "passed": true,
+      "detail": {
+        "selected_cases": 1,
+        "summary_cases": 1,
+        "summary_passed": 1
+      },
+      "evidence": "proof/A4/milestones/m10.log",
+      "log_sha256": "e2dbf635721ddeed62b797022100b6f2430ac13296dc86ee05d078dfa9c56784"
+    }
+  ],
+  "verdict": "MAP_OK nodes=10 checks=10/10 cycles=0",
+  "ok": true
+}

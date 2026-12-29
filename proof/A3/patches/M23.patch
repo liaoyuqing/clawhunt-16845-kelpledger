@@ -1,0 +1,11 @@
+--- a/kelpl/closed.py
++++ b/kelpl/closed.py
+@@ -26,7 +26,7 @@
+ def fx_settlement(amount_minor: int, locked_rate_micro: int, settled_reporting_minor: int) -> dict:
+     _require_int(settled_reporting_minor, "settled_reporting_minor")
+     converted = convert(amount_minor, locked_rate_micro)
+-    diff = settled_reporting_minor - converted
++    diff = converted - settled_reporting_minor
+     kind = "gain" if diff > 0 else ("loss" if diff < 0 else "none")
+     return {
+         "converted": converted,

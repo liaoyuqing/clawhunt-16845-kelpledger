@@ -1,0 +1,22 @@
+MUTATION M32 domain=migration file=migration.py
+note=legacy amount truncated instead of half-up
+find_occurrences=1
+status=killed exit_code=1 first_failed=case_10_migration elapsed_ms=2754.5
+--- judge stdout ---
+CASE case_01_auth PASS tests=5 failures=0 errors=0
+CASE case_02_contracts PASS tests=5 failures=0 errors=0
+CASE case_03_billing PASS tests=5 failures=0 errors=0
+CASE case_04_recognition PASS tests=5 failures=0 errors=0
+CASE case_05_deferred PASS tests=4 failures=0 errors=0
+CASE case_06_variable PASS tests=5 failures=0 errors=0
+CASE case_07_intercompany PASS tests=5 failures=0 errors=0
+CASE case_08_close PASS tests=5 failures=0 errors=0
+CASE case_09_outbox PASS tests=5 failures=0 errors=0
+CASE case_10_migration FAIL tests=6 failures=1 errors=0
+  Traceback (most recent call last):
+    File "E:\AI接单\Clawhunt-3\delivery\work\16845\kelpledger\harbor\kelpl\tests\test_ledger.py", line 562, in test_parse_legacy_amount
+      self.assertEqual(parse_legacy_amount("1.005"), 101)
+  AssertionError: 100 != 101
+SUMMARY cases=10 passed=9/10 tests=49/50
+--- judge stderr (tail) ---
+

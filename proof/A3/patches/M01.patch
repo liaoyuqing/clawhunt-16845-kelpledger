@@ -1,0 +1,11 @@
+--- a/kelpl/auth.py
++++ b/kelpl/auth.py
+@@ -85,7 +85,7 @@
+ 
+     def require(self, actor, entity_id: str, *roles: str) -> Principal:
+         p = self._resolve(actor)
+-        if p.entity_id != entity_id:
++        if False:
+             raise KelpError("E_NOT_FOUND", "resource not found", 404)
+         if roles and not (p.roles & set(roles)):
+             raise KelpError("E_FORBIDDEN", "role not permitted", 403)

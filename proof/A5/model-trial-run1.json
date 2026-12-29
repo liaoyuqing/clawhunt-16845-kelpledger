@@ -1,0 +1,56 @@
+{
+  "trial": "run1",
+  "purpose": "model blind trial; retained for audit and transparency",
+  "instruction_build": "pre-clarification instruction (before output-shape clarifications)",
+  "solver": {
+    "kind": "fresh subagent without conversation fork",
+    "name": "blind-solver-16845",
+    "model": "Harness default subagent model (no explicit provider or model override)",
+    "sandbox": "work/16845/blind/sandbox (outside the public repository)",
+    "visible": [
+      "instruction.md",
+      "kelpl skeleton",
+      "data/seed.json",
+      "data/injection.txt"
+    ],
+    "hidden": [
+      "solution",
+      "tests",
+      "proof",
+      "official judge"
+    ]
+  },
+  "isolation": {
+    "method": "instruction-enforced directory boundary on the same host; no container used for this model trial",
+    "limitation": "not kernel-enforced; the solver self-reports that it only read/wrote inside the sandbox and did not use the network"
+  },
+  "start_utc": "2026-12-29T11:42:31Z",
+  "last_solver_write_utc": "2026-12-29T11:56:36Z",
+  "judged_utc": "2026-12-29T11:58:51Z",
+  "duration_seconds": 845,
+  "assistant_turns": 47,
+  "run_code_calls": 45,
+  "tool_operations_approx": 70,
+  "wait_ms": 0,
+  "token_count": null,
+  "token_note": "the local harness UI did not expose token accounting; the solver reports token unknown",
+  "solver_selfcheck": "all self-written checks passed (not an official score)",
+  "judge": {
+    "command": "python harbor/kelpl/tests/judge_runner.py --solution ../blind/sandbox --json proof/A5/model-trial-run1-verdict.json",
+    "exit_code": 1,
+    "cases_passed": 3,
+    "cases_total": 10,
+    "tests_passed": 36,
+    "tests_total": 50,
+    "passed_cases": [
+      "case_03_billing",
+      "case_05_deferred",
+      "case_06_variable"
+    ],
+    "evidence": [
+      "proof/A5/model-trial-run1-verdict.json",
+      "proof/A5/model-trial-run1-judge.log"
+    ]
+  },
+  "notes": "Failures concentrated on output-shape details that the pre-clarification instruction left implicit (omitted debit/credit keys, duplicate-register error code, eliminate totals and direction keys, Consumer.calls, migration reconciliation and quarantine reason strings, numeric-string progress). instruction.md was clarified afterwards and run2 was performed against the final instruction; neither run was tuned by the recorder."
+}

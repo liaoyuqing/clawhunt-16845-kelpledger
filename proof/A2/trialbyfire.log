@@ -1,0 +1,4 @@
+started_utc=2026-12-29T12:02:05Z
+oracle_exit=0 cases=10/10 tests=50/50
+empty_exit=1 cases=0/10 tests=0/50
+LEDGER_OK cases=10 oracle=10/10 empty=0/10

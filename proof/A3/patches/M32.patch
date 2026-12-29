@@ -1,0 +1,11 @@
+--- a/kelpl/migration.py
++++ b/kelpl/migration.py
+@@ -30,7 +30,7 @@
+         raise KelpError("E_VALIDATION", "invalid legacy amount", 422)
+     if not value.is_finite():
+         raise KelpError("E_VALIDATION", "non-finite legacy amount", 422)
+-    return int((value * Decimal(100)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
++    return int(value * Decimal(100))
+ 
+ 
+ def _normalise_row(row: dict) -> dict:
